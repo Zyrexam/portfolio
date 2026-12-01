@@ -1,3 +1,5 @@
+export type ProjectCategory = "Systems" | "AI" | "Real-time";
+
 export type Project = {
   n: string;
   year: string;
@@ -10,6 +12,12 @@ export type Project = {
   stat?: string;
   home?: boolean;
   featured?: boolean;
+  category: ProjectCategory;
+  detail: {
+    problem: string;
+    architecture: string[];
+    decisions: string[];
+  };
 };
 
 export const PROJECTS: Project[] = [
@@ -23,6 +31,22 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/Zyrexam/VideoScale",
     home: true,
     featured: true,
+    category: "Systems",
+    detail: {
+      problem:
+        "A large upload cannot finish inside one request. The work has to become a background job the client can follow.",
+      architecture: [
+        "Spring Boot stores the original in MinIO and writes a pending job to PostgreSQL",
+        "Kafka carries the job to a worker that runs FFmpeg",
+        "Renditions are written back to MinIO and the job is marked complete",
+        "The client polls the API by job ID to follow each stage",
+      ],
+      decisions: [
+        "Kafka separates upload from transcode, so the API stays responsive",
+        "Job state lives in PostgreSQL so progress survives restarts",
+        "MinIO keeps originals and outputs behind one storage layer",
+      ],
+    },
   },
   {
     n: "02",
@@ -34,6 +58,22 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/Zyrexam/Workflow-Engine",
     home: true,
     featured: true,
+    category: "Systems",
+    detail: {
+      problem:
+        "Multi-step jobs need to survive failures and restarts without repeating work that already completed.",
+      architecture: [
+        "A CLI resolves a named workflow into ordered Go steps",
+        "Each step result is written to SQLite as it completes",
+        "Failures retry with exponential backoff",
+        "Resume continues from the first unfinished step",
+      ],
+      decisions: [
+        "SQLite keeps run and step state local and durable",
+        "Backoff avoids hammering a dependency that is already failing",
+        "Results are persisted before the next step begins",
+      ],
+    },
   },
   {
     n: "03",
@@ -44,6 +84,20 @@ export const PROJECTS: Project[] = [
     tags: ["TypeScript", "WebRTC", "AES-GCM", "AI"],
     href: "https://github.com/Zyrexam/Summon",
     home: true,
+    category: "Real-time",
+    detail: {
+      problem:
+        "A private room needs chat, video, and an assistant without handing message content to the server.",
+      architecture: [
+        "WebRTC carries peer video between room members",
+        "Messages are encrypted in the client with AES-GCM",
+        "An AI assistant is available on demand inside the room",
+      ],
+      decisions: [
+        "Encryption sits at the message layer, not the transport",
+        "The assistant is opt-in per room rather than always listening",
+      ],
+    },
   },
   {
     n: "04",
@@ -54,6 +108,19 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "FastAPI", "PostgreSQL", "Redis"],
     href: "https://github.com/Zyrexam/Url-Shortner",
     home: true,
+    category: "Systems",
+    detail: {
+      problem: "Short links have to redirect fast while the ID generation stays compact and durable.",
+      architecture: [
+        "FastAPI issues compact IDs backed by PostgreSQL",
+        "Redis caches hot redirects in front of the database",
+        "A miss falls through to PostgreSQL and repopulates the cache",
+      ],
+      decisions: [
+        "Redis absorbs repeat redirect traffic",
+        "PostgreSQL remains the source of truth for every mapping",
+      ],
+    },
   },
   {
     n: "05",
@@ -64,6 +131,19 @@ export const PROJECTS: Project[] = [
     tags: ["Java", "Spring Boot", "Redis", "Lua"],
     href: "https://github.com/Zyrexam/Token-Bucket-Rate-Limiter",
     home: true,
+    category: "Systems",
+    detail: {
+      problem: "Per-client and per-endpoint limits have to stay correct when requests arrive together.",
+      architecture: [
+        "Spring Boot intercepts requests before they reach handlers",
+        "Redis holds a token bucket for each client and endpoint",
+        "Lua performs the check and decrement as one atomic step",
+      ],
+      decisions: [
+        "Lua keeps check-and-decrement free of races",
+        "Buckets are scoped per client and per endpoint",
+      ],
+    },
   },
   {
     n: "06",
@@ -74,6 +154,19 @@ export const PROJECTS: Project[] = [
     tags: ["Go", "gRPC", "Redis", "Streaming"],
     href: "https://github.com/Zyrexam/TTS-Proxy",
     home: true,
+    category: "AI",
+    detail: {
+      problem: "Text-to-speech calls are slow, and repeating the same request wastes both time and quota.",
+      architecture: [
+        "A Go proxy accepts text requests from callers",
+        "gRPC reaches the text-to-speech backend",
+        "Audio streams back to the caller while responses are cached in Redis",
+      ],
+      decisions: [
+        "Streaming starts playback before the full clip exists",
+        "Cached responses skip the upstream call on repeats",
+      ],
+    },
   },
   {
     n: "07",
@@ -84,6 +177,19 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "RAG", "BM25", "Vector Search"],
     href: "https://github.com/Zyrexam/enterprise-rag-pipeline",
     home: true,
+    category: "AI",
+    detail: {
+      problem: "Answers over complex PDFs are only useful when they point back to the passage they came from.",
+      architecture: [
+        "Documents are split and indexed for retrieval",
+        "BM25 and vector search return candidate passages",
+        "The model answers using the retrieved passages and cites them",
+      ],
+      decisions: [
+        "Hybrid retrieval pairs keyword and semantic search",
+        "Every answer carries citations back to the source",
+      ],
+    },
   },
   {
     n: "08",
@@ -94,6 +200,19 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "RAG", "LLMs", "Streamlit"],
     href: "https://github.com/Zyrexam/Sourcebook",
     home: true,
+    category: "AI",
+    detail: {
+      problem: "A focused source collection should be queryable without standing up a full retrieval stack.",
+      architecture: [
+        "Sources are chunked and embedded",
+        "Retrieval selects passages for each question",
+        "Streamlit provides the question-and-answer interface",
+      ],
+      decisions: [
+        "Retrieval runs before generation to keep answers grounded",
+        "The interface stays in Streamlit to keep the tool small",
+      ],
+    },
   },
   {
     n: "09",
@@ -104,6 +223,19 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "Blockchain", "Consensus", "Node Churn"],
     href: "https://github.com/Zyrexam/AASC---Activity-Adjusted-Stake-Consensus",
     home: true,
+    category: "Systems",
+    detail: {
+      problem: "Consensus weight based only on stake ignores whether a validator is actually doing work.",
+      architecture: [
+        "A Python simulation models validators joining and leaving",
+        "Activity-adjusted stake sets each validator's influence",
+        "Churn scenarios measure how the protocol holds up",
+      ],
+      decisions: [
+        "Simulation explores churn without a live network",
+        "Activity is part of the weighting formula alongside stake",
+      ],
+    },
   },
   {
     n: "10",
@@ -114,6 +246,19 @@ export const PROJECTS: Project[] = [
     tags: ["C++", "Caching", "LRU", "TTL", "CDN"],
     href: "https://github.com/Zyrexam/EdgeCraft-CDN",
     home: true,
+    category: "Systems",
+    detail: {
+      problem: "Edge routing and cache behavior are hard to reason about before they run in production.",
+      architecture: [
+        "A C++ simulation models requests across edge nodes",
+        "LRU and TTL policies decide what each node evicts",
+        "A miss falls back to the origin and records latency",
+      ],
+      decisions: [
+        "Eviction policies can be compared in the same simulation",
+        "Origin fallback keeps cache misses correct",
+      ],
+    },
   },
   {
     n: "11",
@@ -124,6 +269,19 @@ export const PROJECTS: Project[] = [
     tags: ["TypeScript", "AWS CDK", "Lambda", "EventBridge", "OpenAI"],
     href: "https://github.com/Zyrexam/serverless-twitter-bot",
     home: true,
+    category: "AI",
+    detail: {
+      problem: "A posting bot should run on a schedule without paying for a server that mostly sits idle.",
+      architecture: [
+        "EventBridge triggers a Lambda on a schedule",
+        "The Lambda generates the post and a code image",
+        "AWS CDK provisions the stack",
+      ],
+      decisions: [
+        "A scheduled Lambda replaces an always-on process",
+        "Infrastructure is defined in CDK so it can be recreated",
+      ],
+    },
   },
 ];
 

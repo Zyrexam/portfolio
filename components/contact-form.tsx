@@ -7,8 +7,10 @@ type SubmissionStatus = {
   message: string;
 };
 
-const inputClassName =
-  "mt-2 min-h-11 w-full rounded-md border px-3.5 py-3 text-[15px] leading-relaxed outline-none transition-colors placeholder:text-[var(--ws-text-muted)] focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ws-surface-1)]";
+const labelClass = "block font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground";
+
+const inputClass =
+  "mt-2 min-h-11 w-full rounded-lg border border-input bg-background px-3.5 py-3 text-[14px] leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
 
 export function ContactForm() {
   const [isSending, setIsSending] = useState(false);
@@ -47,11 +49,11 @@ export function ContactForm() {
       }
 
       form.reset();
-      setStatus({ kind: "success", message: "Message sent. I’ll get back to you soon." });
+      setStatus({ kind: "success", message: "Message sent. I'll get back to you soon." });
     } catch {
       setStatus({
         kind: "error",
-        message: "Your message couldn’t be sent. Please try again or email me directly.",
+        message: "Your message couldn't be sent. Please try again or email me directly.",
       });
     } finally {
       setIsSending(false);
@@ -66,7 +68,7 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <label htmlFor="contact-name" className="block text-[13px] font-medium" style={{ color: "var(--ws-text-secondary)" }}>
+        <label htmlFor="contact-name" className={labelClass}>
           Name
           <input
             id="contact-name"
@@ -76,12 +78,11 @@ export function ContactForm() {
             maxLength={120}
             placeholder="Your name"
             required
-            className={inputClassName}
-            style={{ background: "var(--ws-bg)", borderColor: "var(--ws-border-input)", color: "var(--ws-text-primary)" }}
+            className={inputClass}
           />
         </label>
 
-        <label htmlFor="contact-email" className="block text-[13px] font-medium" style={{ color: "var(--ws-text-secondary)" }}>
+        <label htmlFor="contact-email" className={labelClass}>
           Email
           <input
             id="contact-email"
@@ -93,23 +94,21 @@ export function ContactForm() {
             maxLength={254}
             placeholder="you@example.com"
             required
-            className={inputClassName}
-            style={{ background: "var(--ws-bg)", borderColor: "var(--ws-border-input)", color: "var(--ws-text-primary)" }}
+            className={inputClass}
           />
         </label>
       </div>
 
-      <label htmlFor="contact-message" className="block text-[13px] font-medium" style={{ color: "var(--ws-text-secondary)" }}>
+      <label htmlFor="contact-message" className={labelClass}>
         Message
         <textarea
           id="contact-message"
           name="message"
           rows={5}
           maxLength={5000}
-          placeholder="Tell me what you’re working on…"
+          placeholder="Tell me what you're working on."
           required
-          className={`${inputClassName} min-h-32 resize-y`}
-          style={{ background: "var(--ws-bg)", borderColor: "var(--ws-border-input)", color: "var(--ws-text-primary)" }}
+          className={`${inputClass} min-h-32 resize-y`}
         />
       </label>
 
@@ -117,22 +116,21 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSending}
-          className="inline-flex min-h-11 items-center justify-center rounded-md px-6 py-3 text-[14px] font-semibold transition hover:brightness-110 active:scale-[0.99] disabled:cursor-wait disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ws-surface-1)]"
-          style={{ background: "var(--ws-text-primary)", color: "var(--ws-text-inverse)" }}
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-[14px] font-semibold text-primary-foreground transition-opacity hover:opacity-90 active:scale-[0.995] disabled:cursor-wait disabled:opacity-60 sm:w-auto"
         >
           {isSending ? "Sending…" : "Send message"}
         </button>
 
-        {status && (
+        {status ? (
           <p
             role={status.kind === "error" ? "alert" : "status"}
             aria-live={status.kind === "error" ? "assertive" : "polite"}
-            className="mt-4 text-[14px] leading-relaxed"
-            style={{ color: status.kind === "error" ? "#fca5a5" : "var(--ws-text-secondary)" }}
+            className="mt-4 text-[13px] leading-6"
+            style={{ color: status.kind === "error" ? "var(--destructive)" : "var(--muted-foreground)" }}
           >
             {status.message}
           </p>
-        )}
+        ) : null}
       </div>
     </form>
   );

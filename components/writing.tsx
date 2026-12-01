@@ -1,60 +1,52 @@
-import { ExternalLink } from "lucide-react";
-import { Reveal } from "./reveal";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { HOME_POSTS } from "@/lib/posts";
+import { MEDIUM } from "@/lib/links";
+import { PostCard } from "@/components/post-card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { BlurFade } from "@/components/ui/text-reveal";
+import { cn } from "@/lib/utils";
 
 export function Writing() {
   return (
-    <section id="writing" className="scroll-mt-24 py-20 md:py-28">
-      <Reveal>
-        <div className="mb-10 flex items-center gap-4">
-          <h2 className="flex items-baseline gap-3 text-[26px] font-bold tracking-tight sm:text-[30px]">
-            <span className="font-mono text-[20px] font-normal" style={{ color: "var(--ws-silver)" }}>04.</span>
-            <span style={{ color: "var(--ws-text-primary)" }}>Research &amp; Writing</span>
-          </h2>
-          <span className="h-px flex-1" style={{ background: "var(--ws-border-strong)" }} />
+    <section id="writing" className="scroll-mt-28 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading index="04" title="Research & writing">
+            Peer-reviewed papers and field notes on federated learning, consensus, and backend systems.
+          </SectionHeading>
+          <Link
+            href="/articles"
+            className="group inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-[12.5px] font-medium transition-colors hover:bg-muted"
+          >
+            All articles
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
-      </Reveal>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {HOME_POSTS.map((post, i) => (
-          <Reveal key={post.title} delay={i * 60} className="h-full">
-            <a
-              href={post.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex h-full flex-col rounded-md p-6 transition-transform duration-300 hover:-translate-y-1"
-              style={{ background: "var(--ws-surface-1)", boxShadow: "0 20px 30px -15px rgba(2,12,27,0.7)" }}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {HOME_POSTS.map((post, index) => (
+            <BlurFade
+              key={post.title}
+              delay={Math.min(index, 4) * 0.05}
+              className={cn("h-full", index === 0 && "sm:col-span-2")}
             >
-              <div className="flex items-center justify-between font-mono text-[11.5px]" style={{ color: "var(--ws-silver)" }}>
-                <span>{post.read}</span>
-                <span className="inline-flex items-center gap-2">
-                  {post.date}
-                  <ExternalLink size={15} className="transition-colors group-hover:text-[var(--ws-silver)]" style={{ color: "var(--ws-text-muted)" }} />
-                </span>
-              </div>
-              <h3 className="mt-3 text-[16.5px] font-bold leading-snug tracking-tight transition-colors group-hover:text-[var(--ws-silver)]" style={{ color: "var(--ws-text-primary)" }}>
-                {post.title}
-              </h3>
-              <p className="mt-2 flex-1 text-[13.5px] leading-relaxed" style={{ color: "var(--ws-text-muted)" }}>
-                {post.excerpt}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px]" style={{ color: "var(--ws-text-muted)" }}>
-                {post.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </a>
-          </Reveal>
-        ))}
-      </div>
+              <PostCard post={post} featured={index === 0} />
+            </BlurFade>
+          ))}
+        </div>
 
-      <Reveal>
-        <p className="mt-8 text-center font-mono text-[13px]" style={{ color: "var(--ws-silver)" }}>
-          <a href="https://medium.com/@mohitkumar4922251" target="_blank" rel="noreferrer" className="hover:underline">
-            view the full archive
+        <p className="mt-8 text-center font-mono text-[11px] text-muted-foreground">
+          <a
+            href={MEDIUM}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            view the full archive on Medium
           </a>
         </p>
-      </Reveal>
+      </div>
     </section>
   );
 }
