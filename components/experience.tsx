@@ -60,9 +60,7 @@ export function Experience() {
         </div>
       </Reveal>
 
-      {/* vertical timeline */}
       <div className="relative pl-7 sm:pl-10">
-        {/* spine */}
         <div
           aria-hidden
           className="absolute bottom-3 left-[5px] top-2 w-[2px] rounded-full"
@@ -76,7 +74,6 @@ export function Experience() {
           {TIMELINE.map((e, i) => (
             <Reveal key={e.role} delay={i * 80}>
               <div className="relative">
-                {/* node */}
                 <span
                   aria-hidden
                   className="absolute -left-7 top-[7px] h-3 w-3 rounded-full sm:-left-10"

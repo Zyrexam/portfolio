@@ -8,7 +8,6 @@ export type Post = {
   excerpt: string;
   tags: string[];
   href?: string;
-  /** Shown in the home page Research section. The rest live on /articles. */
   home?: boolean;
 };
 
@@ -81,5 +80,4 @@ export const POSTS: Post[] = [
   },
 ];
 
-/** The four entries surfaced on the home page; the full list lives on /articles. */
 export const HOME_POSTS = POSTS.filter((p) => p.home);

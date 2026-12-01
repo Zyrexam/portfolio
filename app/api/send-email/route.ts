@@ -7,7 +7,6 @@ const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_SENDS = 5;
 const sendCounts = new Map<string, { count: number; resetAt: number }>();
 
-// Best-effort per-instance protection; use a shared store if this endpoint needs a global limit.
 function takeSendSlot(address: string, now = Date.now()) {
   if (sendCounts.size >= 5000) {
     for (const [key, value] of sendCounts) {
@@ -47,7 +46,6 @@ export async function POST(req: Request) {
 
   const body = payload as Record<string, unknown>;
 
-  // Silently accept filled honeypots so automated senders don't learn the trap worked.
   if (typeof body.website === "string" && body.website.trim()) {
     return NextResponse.json({ ok: true });
   }

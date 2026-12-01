@@ -22,16 +22,14 @@ export function Work() {
         </p>
       </Reveal>
 
-      {/* featured — alternating rows like the reference */}
       <div className="space-y-20">
         {featured.map((p, i) => {
           const flip = i % 2 === 1;
           return (
             <Reveal key={p.title}>
               <div className="grid items-center gap-8 md:grid-cols-[1fr_1fr]">
-                {/* tile */}
                 <div className={flip ? "md:order-2" : ""}>
-                  <div className="group relative overflow-hidden rounded-md border border-white/10" style={{ background: "#fbfbfa", boxShadow: "0 16px 36px rgba(0,0,0,0.2)" }}>
+                  <div className="group relative overflow-hidden rounded-lg border" style={{ background: "#fbfbfa", borderColor: "var(--ws-border-default)" }}>
                     <a href={p.live ?? p.href} target="_blank" rel="noreferrer" className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ws-focus-ring)]" aria-label={`Open ${p.title} project`}>
                       <div className="relative aspect-[3/4] sm:aspect-[16/10]">
                         <ArchitectureDiagram project={p.title === "VideoScale" ? "videoscale" : "workflow"} />
@@ -40,7 +38,6 @@ export function Work() {
                   </div>
                 </div>
 
-                {/* copy */}
                 <div className={flip ? "md:order-1 md:text-right" : ""}>
                   <p className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium tracking-[0.02em] ${flip ? "md:ml-auto" : ""}`} style={{ color: "var(--ws-text-secondary)", borderColor: "var(--ws-border-subtle)", background: "var(--ws-surface-1)" }}>
                     <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--ws-silver)" }} />
@@ -93,7 +90,7 @@ export function Work() {
           <Reveal key={p.title} delay={i * 60} className="h-full">
             <div
               className="group flex h-full flex-col rounded-md border p-6 motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-1"
-              style={{ background: "var(--ws-surface-1)", borderColor: "var(--ws-border-subtle)", boxShadow: "0 12px 28px rgba(0,0,0,0.18)" }}
+              style={{ background: "var(--ws-surface-1)", borderColor: "var(--ws-border-subtle)" }}
             >
               <div className="flex min-h-8 items-center justify-between gap-3">
                 <p className="inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] font-medium" style={{ color: "var(--ws-text-secondary)", borderColor: "var(--ws-border-subtle)", background: "var(--ws-surface-2)" }}>

@@ -36,10 +36,10 @@ function SocialIcon({ name }: { name: (typeof SOCIALS)[number]["icon"] }) {
   }
 
   if (name === "leetcode") {
-    return <img aria-hidden="true" className="h-5 w-[17px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/leetcode-dark.svg" />;
+    return <img aria-hidden="true" alt="" className="h-5 w-[17px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/leetcode-dark.svg" />;
   }
 
-  return <img aria-hidden="true" className="h-[18px] w-[18px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/medium.svg" />;
+  return <img aria-hidden="true" alt="" className="h-[18px] w-[18px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/medium.svg" />;
 }
 
 export default function Home() {
@@ -47,7 +47,6 @@ export default function Home() {
     <div className="bg-[var(--ws-bg)] text-[var(--ws-text-primary)]">
       <Header />
 
-      {/* fixed left social rail */}
       <div className="fixed bottom-0 left-6 z-40 hidden flex-col items-center gap-5 lg:flex">
         <ul className="flex flex-col items-center gap-5">
           {SOCIALS.map((s) => (
@@ -68,7 +67,6 @@ export default function Home() {
         <span aria-hidden className="h-24 w-px" style={{ background: "var(--ws-border-default)" }} />
       </div>
 
-      {/* fixed right email rail */}
       <div className="fixed bottom-0 right-6 z-40 hidden flex-col items-center gap-5 lg:flex">
         <a
           href={`mailto:${EMAIL}`}
@@ -81,7 +79,6 @@ export default function Home() {
       </div>
 
       <main className="mx-auto max-w-6xl px-6 md:px-8 lg:px-16">
-        {/* ── Hero ── */}
         <section id="about" className="scroll-mt-24 flex flex-col justify-center pt-28 pb-16 md:pt-32 md:pb-16">
           <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(250px,0.65fr)]">
             <div className="max-w-4xl">
@@ -134,7 +131,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Sections, one after another ── */}
         <Skills />
         <Experience />
         <Work />
@@ -143,8 +139,6 @@ export default function Home() {
       </main>
 
       <SiteFooter />
-
-      <style>{`html{scroll-behavior:smooth}`}</style>
     </div>
   );
 }

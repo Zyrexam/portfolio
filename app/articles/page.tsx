@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 export default function ArticlesPage() {
   return (
     <div className="bg-[var(--ws-bg)] text-[var(--ws-text-primary)]">
-      {/* header block */}
       <div
         className="relative overflow-hidden border-b"
         style={{ background: "var(--ws-surface-1)", borderColor: "var(--ws-border-subtle)" }}
@@ -68,7 +67,6 @@ export default function ArticlesPage() {
         </div>
       </div>
 
-      {/* all entries */}
       <section
         className="relative border-t overflow-hidden"
         style={{ background: "var(--ws-bg)", borderColor: "var(--ws-border-subtle)" }}

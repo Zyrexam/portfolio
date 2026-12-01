@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { RESUME } from "@/lib/links";
 
-// Numbered nav: About, Experience, Work, Writing, Contact.
 const NAV = [
   { n: "01", label: "About", href: "/#about" },
   { n: "02", label: "Experience", href: "/#experience" },
@@ -28,9 +27,9 @@ export function Header() {
     <header
       className="fixed inset-x-0 top-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled ? "rgba(10,25,47,0.85)" : "transparent",
-        backdropFilter: scrolled ? "blur(10px)" : undefined,
-        boxShadow: scrolled ? "0 10px 30px -10px rgba(2,12,27,0.7)" : undefined,
+        background: scrolled ? "rgba(8,8,8,0.85)" : "transparent",
+        backdropFilter: scrolled ? "blur(12px)" : undefined,
+        borderBottom: scrolled ? "1px solid var(--ws-border-default)" : undefined,
       }}
     >
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-6 md:px-8">
@@ -38,7 +37,6 @@ export function Header() {
           M
         </Link>
 
-        {/* desktop nav */}
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {NAV.map((item) => (
             <Link key={item.label} href={item.href} className="text-[13px] font-medium tracking-wide transition-colors hover:text-[var(--ws-text-primary)]" style={{ color: "var(--ws-text-secondary)" }}>
@@ -56,7 +54,6 @@ export function Header() {
           </a>
         </nav>
 
-        {/* mobile toggle */}
         <button
           type="button"
           onClick={() => setOpen(!open)}
@@ -68,9 +65,8 @@ export function Header() {
         </button>
       </div>
 
-      {/* mobile menu */}
       {open && (
-        <div className="md:hidden" style={{ background: "var(--ws-surface-1)", boxShadow: "0 10px 30px -10px rgba(2,12,27,0.7)" }}>
+        <div className="md:hidden border-t" style={{ background: "var(--ws-surface-1)", borderColor: "var(--ws-border-default)" }}>
           <nav className="flex flex-col px-6 py-4" aria-label="Mobile">
             {NAV.map((item) => (
               <Link key={item.label} href={item.href} onClick={() => setOpen(false)} className="py-3 text-[15px] font-medium" style={{ color: "var(--ws-text-secondary)" }}>

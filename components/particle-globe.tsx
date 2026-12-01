@@ -92,7 +92,7 @@ export function ParticleGlobe() {
       const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
 
       const project = (p: { x: number; y: number; z: number }) => {
-        let x = p.x, y = p.y, z = p.z;
+        const x = p.x, y = p.y, z = p.z;
         const x1 = x * cosY - z * sinY;
         const z1 = x * sinY + z * cosY;
         const y1 = y * cosX - z1 * sinX;

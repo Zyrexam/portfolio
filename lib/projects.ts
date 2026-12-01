@@ -8,9 +8,7 @@ export type Project = {
   href?: string;
   live?: string;
   stat?: string;
-  /** Included in the curated project section. */
   home?: boolean;
-  /** Flagship styling — one elevated card. */
   featured?: boolean;
 };
 
@@ -129,5 +127,4 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/** All selected projects are shown on the home page and project archive. */
 export const HOME_PROJECTS = PROJECTS.filter((project) => project.home);

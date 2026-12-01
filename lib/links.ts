@@ -1,4 +1,3 @@
-// Single source of truth for outbound links — update once, used everywhere.
 export const EMAIL = "mohitkumar4922251@gmail.com";
 export const GITHUB = "https://github.com/Zyrexam";
 export const LINKEDIN = "https://www.linkedin.com/in/mohit-kumar-sp/";

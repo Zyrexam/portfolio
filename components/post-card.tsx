@@ -30,7 +30,6 @@ export function PostCard({ post: p }: { post: Post }) {
   const style = {
     background: "var(--ws-surface-1)",
     borderColor: "var(--ws-border-subtle)",
-    boxShadow: "0 10px 28px rgba(0,0,0,0.22)",
   };
 
   return p.href ? (
@@ -38,10 +37,9 @@ export function PostCard({ post: p }: { post: Post }) {
       href={p.href}
       target="_blank"
       rel="noreferrer"
-      className={`${className} hover:-translate-y-1 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)]`}
+      className={`${className} hover:-translate-y-1 hover:border-[var(--ws-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-focus-ring)]`}
       style={style}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] opacity-0 transition duration-700 group-hover:opacity-100" style={{ background: "var(--ws-gradient-sheen-dark)" }} />
       {content}
     </a>
   ) : (

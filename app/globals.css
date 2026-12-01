@@ -4,75 +4,30 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Whimsy SAT exact tokens – extracted from https://www.whimsy-sat.com */
-:root {
-  --ws-carbon-black: #080a0c;
-  --ws-obsidian: #101214;
-  --ws-gunmetal: #1a1d20;
-  --ws-graphite: #30353a;
-  --ws-iron: #34383d;
-  --ws-steel: #555b61;
-  --ws-alloy: #777d83;
-  --ws-titanium: #7c8085;
-  --ws-silver: #969da4;
-  --ws-platinum: #c2c5c8;
-  --ws-frost: #cdd1d5;
-  --ws-pearl: #e7e8ea;
-  --ws-polished-white: #e8eaec;
-  --ws-specular-white: #f4f5f6;
-  --ws-dark-background-angular: conic-gradient(from 315deg at 50% 50%, #34383d 0%, #1a1d20 12%, #101214 100%);
-  --ws-dark-logo-linear: linear-gradient(112deg, #f4f5f6, #cdd1d5 24%, #858c93 48%, #e8eaec 72%, #969da4);
-  --ws-light-background-angular: conic-gradient(from 315deg at 50% 50%, #e7e8ea 0%, #c2c5c8 12%, #7c8085 100%);
-  --ws-light-logo-linear: linear-gradient(112deg, #777d83, #30353a 28%, #080a0c 52%, #555b61 74%, #15181b);
-  --ws-gradient-edge-dark: linear-gradient(90deg, rgba(244,245,246,.08), rgba(244,245,246,.34), rgba(244,245,246,.08));
-  --ws-gradient-sheen-dark: linear-gradient(110deg, transparent 20%, rgba(244,245,246,.06) 38%, rgba(244,245,246,.3) 49%, rgba(244,245,246,.07) 60%, transparent 78%);
-  --ws-gradient-sheen-light: linear-gradient(110deg, transparent 20%, hsla(0,0%,100%,.08) 38%, hsla(0,0%,100%,.52) 49%, hsla(0,0%,100%,.1) 60%, transparent 78%);
-}
-
 [data-theme="dark"] {
-  --ws-bg: #0a192f;
-  --ws-bg-elevated: #112240;
-  --ws-bg-interactive: #233554;
-  --ws-bg-inverse: #0a192f;
-  --ws-text-primary: #ccd6f6;
-  --ws-text-secondary: #a8b2d1;
-  --ws-text-muted: #8892b0;
-  --ws-text-inverse: #0a192f;
-  --ws-border-subtle: rgba(136,146,176,.12);
-  --ws-border-default: rgba(136,146,176,.22);
-  --ws-border-input: rgba(136,146,176,.65);
-  --ws-border-strong: rgba(136,146,176,.32);
-  --ws-surface-0: #0a192f;
-  --ws-surface-1: #112240;
-  --ws-surface-2: #233554;
-  --ws-surface-3: #233554;
-  --ws-focus-ring: #64ffda;
-  --ws-logo-gradient: linear-gradient(112deg, #e6f1ff, #ccd6f6 24%, #8892b0 48%, #e6f1ff 72%, #a8b2d1);
-  --ws-background-angular: radial-gradient(circle at 50% 50%, #112240, #0a192f);
-  --ws-silver: #64ffda;
-  --ws-titanium: #64ffda;
-}
-
-[data-theme="light"] {
-  --ws-bg: #e7e8ea;
-  --ws-bg-elevated: #d7d9dc;
-  --ws-bg-interactive: #c2c5c8;
-  --ws-bg-inverse: #101214;
-  --ws-text-primary: #080a0c;
-  --ws-text-secondary: #30353a;
-  --ws-text-muted: #555b61;
-  --ws-text-inverse: #f4f5f6;
-  --ws-border-subtle: rgba(8,10,12,.10);
-  --ws-border-default: rgba(8,10,12,.18);
-  --ws-border-input: rgba(85,91,97,.65);
-  --ws-border-strong: rgba(8,10,12,.30);
-  --ws-surface-0: #e7e8ea;
-  --ws-surface-1: #d7d9dc;
-  --ws-surface-2: #c2c5c8;
-  --ws-surface-3: #aeb2b7;
-  --ws-focus-ring: #30353a;
-  --ws-logo-gradient: var(--ws-light-logo-linear);
-  --ws-background-angular: var(--ws-light-background-angular);
+  --ws-bg: #080808;
+  --ws-bg-elevated: #0f0f0f;
+  --ws-bg-interactive: #171717;
+  --ws-bg-inverse: #f0f0f0;
+  --ws-text-primary: #f0f0f0;
+  --ws-text-secondary: #c9c9c9;
+  --ws-text-muted: #939393;
+  --ws-text-inverse: #080808;
+  --ws-border-subtle: #ffffff0d;
+  --ws-border-default: #1c1c1c;
+  --ws-border-input: #424242;
+  --ws-border-strong: #2b2b2b;
+  --ws-surface-0: #080808;
+  --ws-surface-1: #0f0f0f;
+  --ws-surface-2: #171717;
+  --ws-surface-3: #1f1f1f;
+  --ws-focus-ring: #7aff78;
+  --ws-silver: #7aff78;
+  --ws-titanium: #7aff78;
+  --ws-logo-gradient: linear-gradient(112deg, #f0f0f0, #c9c9c9 24%, #939393 48%, #f0f0f0 72%, #c9c9c9);
+  --ws-background-angular: radial-gradient(circle at 50% 50%, #0f0f0f, #080808);
+  --ws-gradient-edge-dark: linear-gradient(90deg, rgba(240, 240, 240, 0.04), rgba(240, 240, 240, 0.18), rgba(240, 240, 240, 0.04));
+  --ws-gradient-sheen-dark: linear-gradient(110deg, transparent 20%, rgba(240, 240, 240, 0.03) 38%, rgba(240, 240, 240, 0.12) 49%, rgba(240, 240, 240, 0.04) 60%, transparent 78%);
 }
 
 @theme inline {
@@ -119,10 +74,9 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* bridge shadcn vars -> ws theme (default dark) */
 :root {
-  --background: var(--ws-obsidian, #101214);
-  --foreground: var(--ws-specular-white, #f4f5f6);
+  --background: var(--ws-bg);
+  --foreground: var(--ws-text-primary);
   --card: var(--ws-surface-1);
   --card-foreground: var(--ws-text-primary);
   --popover: var(--ws-surface-2);
@@ -139,7 +93,7 @@
   --border: var(--ws-border-default);
   --input: var(--ws-border-default);
   --ring: var(--ws-focus-ring);
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --sidebar: var(--ws-surface-1);
   --sidebar-foreground: var(--ws-text-primary);
   --sidebar-primary: var(--ws-text-primary);
@@ -148,37 +102,60 @@
   --sidebar-accent-foreground: var(--ws-text-primary);
   --sidebar-border: var(--ws-border-subtle);
   --sidebar-ring: var(--ws-focus-ring);
-  --chart-1: var(--ws-platinum);
+  --chart-1: var(--ws-text-primary);
   --chart-2: var(--ws-silver);
-  --chart-3: var(--ws-steel);
-  --chart-4: var(--ws-graphite);
-  --chart-5: var(--ws-gunmetal);
+  --chart-3: var(--ws-text-muted);
+  --chart-4: var(--ws-border-strong);
+  --chart-5: var(--ws-surface-3);
 }
 
 @layer base {
-  * { @apply border-border outline-ring/50; }
+  * {
+    @apply border-border outline-ring/50;
+  }
+
   html {
     font-family: var(--font-geist-sans), Inter, ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02", "ss06";
+    letter-spacing: 0.015em;
+    line-height: 1.36;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
+
   body {
     background-color: var(--ws-bg);
     color: var(--ws-text-primary);
     font-family: var(--font-geist-sans), Inter, ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: 0.01em;
-    transition: background-color .4s ease, color .3s ease;
+    min-height: 100vh;
   }
-  h1,h2,h3,h4,h5,h6 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ws-text-primary); }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ws-text-primary);
+  }
+
+  ::selection {
+    background: var(--ws-silver);
+    color: var(--ws-text-inverse);
+  }
 }
 
-/* utilities matching whimsy site */
 .ws-logo-wordmark {
   background: var(--ws-logo-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-weight: 800;
+  font-weight: 700;
 }
-.ws-container { max-width: 1280px; width: 100%; margin-inline: auto; padding-inline: clamp(1rem,4vw,4rem); }
+
+.ws-container {
+  max-width: 1280px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
