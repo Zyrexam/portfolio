@@ -14,7 +14,7 @@
   --ws-text-muted: #939393;
   --ws-text-inverse: #080808;
   --ws-border-subtle: #ffffff0d;
-  --ws-border-default: #1c1c1c;
+  --ws-border-default: #242424;
   --ws-border-input: #424242;
   --ws-border-strong: #2b2b2b;
   --ws-surface-0: #080808;
@@ -112,6 +112,14 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label,
+  summary {
+    cursor: pointer;
   }
 
   html {

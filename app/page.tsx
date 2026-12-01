@@ -6,6 +6,7 @@ import { Writing } from "@/components/writing";
 import { Contact } from "@/components/contact";
 import { SiteFooter } from "@/components/site-footer";
 import { EMAIL, FEDMEET_PAPER, GITHUB, LEETCODE, LINKEDIN, MEDIUM, TCS_PAPER } from "@/lib/links";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 const SOCIALS = [
@@ -36,10 +37,10 @@ function SocialIcon({ name }: { name: (typeof SOCIALS)[number]["icon"] }) {
   }
 
   if (name === "leetcode") {
-    return <img aria-hidden="true" alt="" className="h-5 w-[17px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/leetcode-dark.svg" />;
+    return <Image aria-hidden="true" alt="" unoptimized width={17} height={20} className="h-5 w-[17px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/leetcode-dark.svg" />;
   }
 
-  return <img aria-hidden="true" alt="" className="h-[18px] w-[18px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/medium.svg" />;
+  return <Image aria-hidden="true" alt="" unoptimized width={18} height={18} className="h-[18px] w-[18px] object-contain brightness-0 invert opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" src="/icons/medium.svg" />;
 }
 
 export default function Home() {
