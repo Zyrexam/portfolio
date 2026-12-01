@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -14,12 +14,6 @@ export function TextReveal({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <span className={className}>{text}</span>;
-  }
-
   return (
     <span className={className}>
       <span className="sr-only">{text}</span>
@@ -53,12 +47,6 @@ export function BlurFade({
   delay?: number;
   y?: number;
 }) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}

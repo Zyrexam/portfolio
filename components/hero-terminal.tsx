@@ -32,7 +32,7 @@ export function HeroTerminal() {
   const [tab, setTab] = useState<Tab>("whoami");
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card/80 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] backdrop-blur">
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-card/80 shadow-[var(--shadow-panel)] backdrop-blur">
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
         <div className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-[var(--line-strong)]" />

@@ -24,7 +24,7 @@ export default function ProjectsPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Header />
 
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <section className="relative overflow-hidden border-b border-border pt-32 pb-12 sm:pt-36">
           <GridPattern />
           <div className="relative mx-auto max-w-6xl px-5 sm:px-6">

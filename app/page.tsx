@@ -13,7 +13,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <Header />
 
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <ProjectsShowcase
           id="work"

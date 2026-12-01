@@ -7,9 +7,9 @@ export type Project = {
   title: string;
   desc: string;
   tags: string[];
+  flow: string[];
   href?: string;
   live?: string;
-  stat?: string;
   home?: boolean;
   featured?: boolean;
   category: ProjectCategory;
@@ -28,6 +28,7 @@ export const PROJECTS: Project[] = [
     title: "VideoScale",
     desc: "VideoScale turns a large video upload into a trackable background job. The API stores the original and records the job, Kafka hands it to a worker, and FFmpeg creates multiple renditions. Each stage updates the job status, so the client can follow progress through completion.",
     tags: ["Spring Boot", "Kafka", "FFmpeg", "MinIO", "PostgreSQL"],
+    flow: ["Upload", "Kafka", "FFmpeg", "MinIO"],
     href: "https://github.com/Zyrexam/VideoScale",
     home: true,
     featured: true,
@@ -55,6 +56,7 @@ export const PROJECTS: Project[] = [
     title: "Workflow-Engine",
     desc: "Workflow-Engine runs multi-step Go workflows in a defined order and saves each step to SQLite as it progresses. When a step fails, it retries with exponential backoff; if the process stops, resume continues from the first unfinished step without repeating completed work.",
     tags: ["Go", "SQLite", "Retries", "Crash recovery"],
+    flow: ["Workflow", "Steps", "SQLite", "Resume"],
     href: "https://github.com/Zyrexam/Workflow-Engine",
     home: true,
     featured: true,
@@ -82,6 +84,7 @@ export const PROJECTS: Project[] = [
     title: "Summon",
     desc: "Private rooms for end-to-end encrypted chat, video calls, and an on-demand AI assistant.",
     tags: ["TypeScript", "WebRTC", "AES-GCM", "AI"],
+    flow: ["Room", "WebRTC", "AES-GCM", "Assistant"],
     href: "https://github.com/Zyrexam/Summon",
     home: true,
     category: "Real-time",
@@ -106,6 +109,7 @@ export const PROJECTS: Project[] = [
     title: "URL Shortener",
     desc: "Create compact links and redirect quickly with IDs backed by PostgreSQL and Redis caching.",
     tags: ["Python", "FastAPI", "PostgreSQL", "Redis"],
+    flow: ["Request", "Redis", "Postgres"],
     href: "https://github.com/Zyrexam/Url-Shortner",
     home: true,
     category: "Systems",
@@ -129,6 +133,7 @@ export const PROJECTS: Project[] = [
     title: "Token-Bucket-Rate-Limiter",
     desc: "Apply per-client and per-endpoint request limits with Redis-backed token buckets.",
     tags: ["Java", "Spring Boot", "Redis", "Lua"],
+    flow: ["Request", "Bucket", "Lua"],
     href: "https://github.com/Zyrexam/Token-Bucket-Rate-Limiter",
     home: true,
     category: "Systems",
@@ -152,6 +157,7 @@ export const PROJECTS: Project[] = [
     title: "TTS-Proxy",
     desc: "A Go proxy that streams text-to-speech audio and reuses cached responses.",
     tags: ["Go", "gRPC", "Redis", "Streaming"],
+    flow: ["Text", "gRPC", "Stream", "Redis"],
     href: "https://github.com/Zyrexam/TTS-Proxy",
     home: true,
     category: "AI",
@@ -175,6 +181,7 @@ export const PROJECTS: Project[] = [
     title: "Enterprise RAG Pipeline",
     desc: "Search complex PDFs and generate answers grounded in cited source passages.",
     tags: ["Python", "RAG", "BM25", "Vector Search"],
+    flow: ["PDFs", "Index", "Retrieve", "Answer"],
     href: "https://github.com/Zyrexam/enterprise-rag-pipeline",
     home: true,
     category: "AI",
@@ -198,6 +205,7 @@ export const PROJECTS: Project[] = [
     title: "Sourcebook",
     desc: "Ask questions across a focused source collection and get retrieval-backed answers.",
     tags: ["Python", "RAG", "LLMs", "Streamlit"],
+    flow: ["Sources", "Chunks", "Retrieve", "Answer"],
     href: "https://github.com/Zyrexam/Sourcebook",
     home: true,
     category: "AI",
@@ -221,6 +229,7 @@ export const PROJECTS: Project[] = [
     title: "Activity-Adjusted Stake Consensus",
     desc: "Explore an activity-adjusted consensus protocol and how it behaves as validators join or leave.",
     tags: ["Python", "Blockchain", "Consensus", "Node Churn"],
+    flow: ["Validators", "Activity", "Churn"],
     href: "https://github.com/Zyrexam/AASC---Activity-Adjusted-Stake-Consensus",
     home: true,
     category: "Systems",
@@ -244,6 +253,7 @@ export const PROJECTS: Project[] = [
     title: "EdgeCraft CDN",
     desc: "Simulate edge routing, cache eviction, origin fallback, and request latency in C++.",
     tags: ["C++", "Caching", "LRU", "TTL", "CDN"],
+    flow: ["Request", "Edge", "Evict", "Origin"],
     href: "https://github.com/Zyrexam/EdgeCraft-CDN",
     home: true,
     category: "Systems",
@@ -267,6 +277,7 @@ export const PROJECTS: Project[] = [
     title: "Serverless Twitter Bot",
     desc: "A scheduled AWS workflow that creates developer posts and code images automatically.",
     tags: ["TypeScript", "AWS CDK", "Lambda", "EventBridge", "OpenAI"],
+    flow: ["Schedule", "Lambda", "Post", "Image"],
     href: "https://github.com/Zyrexam/serverless-twitter-bot",
     home: true,
     category: "AI",
@@ -284,5 +295,3 @@ export const PROJECTS: Project[] = [
     },
   },
 ];
-
-export const HOME_PROJECTS = PROJECTS.filter((project) => project.home);
