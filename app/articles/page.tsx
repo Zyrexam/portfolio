@@ -27,13 +27,6 @@ function WritingSection({
 }) {
   return (
     <section aria-labelledby={id}>
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 id={id} className="text-[1.15rem]">
-          {heading}
-        </h2>
-        <span className="meta">{String(posts.length).padStart(2, "0")}</span>
-      </div>
-      
       <h2 id={id} className="text-[1.15rem]">
         {heading}
       </h2>
