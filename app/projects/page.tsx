@@ -1,61 +1,151 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/header";
-import { ProjectsShowcase } from "@/components/projects-showcase";
-import { SiteFooter } from "@/components/site-footer";
-import { GridPattern } from "@/components/ui/grid-pattern";
-import { TextReveal } from "@/components/ui/text-reveal";
-import { PROJECTS, type ProjectCategory } from "@/lib/projects";
+import Link from "next/link";
+import { PageHeader } from "@/components/page-header";
+import { ProjectPreview } from "@/components/project-preview";
+import { PROJECTS, projectSlug } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Projects | Mohit Kumar",
+  title: "Projects",
   description:
-    "Selected software projects spanning video processing, durable workflows, real-time products, backend systems, and AI infrastructure.",
+    "Backend systems, AI infrastructure, and real-time products, with the architecture and decisions behind each one.",
+  alternates: { canonical: "/projects" },
 };
 
-const CATEGORIES: ProjectCategory[] = ["Systems", "AI", "Real-time"];
-
 export default function ProjectsPage() {
-  const counts = CATEGORIES.map((category) => ({
-    label: category,
-    value: PROJECTS.filter((project) => project.category === category).length,
-  }));
+  const featured = PROJECTS.filter((project) => project.featured);
+  const more = PROJECTS.filter((project) => !project.featured);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header />
+    <>
+      <PageHeader
+        title="Projects"
+        description="Selected systems work with architecture notes, plus smaller engineering builds."
+      />
 
-      <main id="main" tabIndex={-1} className="outline-none">
-        <section className="relative overflow-hidden border-b border-border pt-32 pb-12 sm:pt-36">
-          <GridPattern />
-          <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              All projects / {PROJECTS.length}
-            </p>
-            <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.9rem,7vw,5.2rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
-              <TextReveal text="Selected work" />
-              <span className="text-[var(--accent)]">.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-[14.5px] leading-7 text-muted-foreground">
-              Video processing, resumable workflows, rate limiting, encrypted real-time rooms, and
-              retrieval-augmented generation. Open any card for the architecture and the decisions behind
-              it.
-            </p>
+      <section aria-labelledby="selected-work">
+        <h2 id="selected-work" className="text-[1.15rem]">
+          Selected work
+        </h2>
 
-            <div className="mt-8 flex flex-wrap gap-6 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-              {counts.map((count) => (
-                <span key={count.label} className="inline-flex items-baseline gap-2">
-                  <span className="text-base font-semibold text-foreground">{count.value}</span>
-                  {count.label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ol className="mt-6 space-y-12">
+          {featured.map((project, index) => {
+            const slug = projectSlug(project);
+            return (
+              <li key={project.title}>
+                {project.image ? (
+                  <Link
+                    href={`/projects/${slug}`}
+                    className="group block rounded-[14px] border border-border bg-foreground/[0.04] p-2 transition-colors hover:border-foreground/40"
+                  >
+                    <ProjectPreview
+                      src={project.image}
+                      title={project.title}
+                      priority={index === 0}
+                      interactive
+                    />
+                  </Link>
+                ) : null}
 
-        <ProjectsShowcase projects={PROJECTS} showFilters />
-      </main>
+                <div className="mt-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="work-title text-[1.15rem]">
+                      <Link href={`/projects/${slug}`}>{project.title}</Link>
+                    </h3>
+                    <span className="meta shrink-0">
+                      {project.kicker} · {project.year}
+                    </span>
+                  </div>
 
-      <SiteFooter />
-    </div>
+                  <p className="mt-2 text-[0.95rem] leading-[1.6] text-muted-foreground">
+                    {project.desc}
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <ul className="flex flex-wrap gap-1.5" aria-label={`${project.title} stack`}>
+                      <li className="rounded-[4px] bg-foreground px-2 py-0.5 text-[0.75rem] font-bold text-background">
+                        {project.category}
+                      </li>
+                      {project.tags.slice(0, 4).map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-[4px] border border-border bg-foreground/[0.04] px-2 py-0.5 text-[0.75rem] text-foreground"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex items-center gap-4 text-[0.88rem]">
+                      <Link href={`/projects/${slug}`} className="text-link">
+                        Architecture →
+                      </Link>
+                      {project.href ? (
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="text-link"
+                        >
+                          GitHub ↗
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section className="mt-14 border-t border-border pt-10" aria-labelledby="more-projects">
+        <h2 id="more-projects" className="text-[1.15rem]">
+          More projects
+        </h2>
+
+        <ol className="mt-4 divide-y divide-border">
+          {more.map((project) => {
+            const slug = projectSlug(project);
+            return (
+              <li
+                key={project.title}
+                className="-mx-3 rounded-[8px] px-3 py-5 transition-colors hover:bg-foreground/[0.035] motion-reduce:transition-none"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <div className="flex items-baseline gap-2.5">
+                    <h3 className="work-title text-[1.05rem]">
+                      <Link href={`/projects/${slug}`}>{project.title}</Link>
+                    </h3>
+                    <span className="meta">{project.year}</span>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-[0.85rem]">
+                    <Link href={`/projects/${slug}`} className="text-link">
+                      Details
+                    </Link>
+                    {project.href ? (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="text-link"
+                      >
+                        GitHub ↗
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+
+                <p className="mt-1.5 text-[0.9rem] leading-[1.55] text-muted-foreground">
+                  {project.brief ?? project.desc}
+                </p>
+
+                <p className="meta mt-2 text-[0.8rem]">{project.tags.join(" · ")}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </>
   );
 }

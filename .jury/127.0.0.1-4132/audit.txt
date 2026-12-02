@@ -1,0 +1,10 @@
+WARN  /                             JS 359 KB gzipped (aim < 300 KB; lazy-load heavy libraries)
+WARN  /projects                     JS 354 KB gzipped (aim < 300 KB; lazy-load heavy libraries)
+WARN  /experience                   JS 351 KB gzipped (aim < 300 KB; lazy-load heavy libraries)
+WARN  /stack                        JS 351 KB gzipped (aim < 300 KB; lazy-load heavy libraries)
+WARN  /articles                     JS 351 KB gzipped (aim < 300 KB; lazy-load heavy libraries)
+WARN  /contact                      JS 353 KB gzipped (aim < 300 KB; lazy-load heavy libraries)
+
+6 pages crawled from http://127.0.0.1:4132/
+heaviest page /: ~475 KB | html 11 | JS 359 (gz) | CSS 10 (gz) | fonts 94 | images 1
+0 FAIL, 6 WARN

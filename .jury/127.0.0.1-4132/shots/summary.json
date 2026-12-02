@@ -1,0 +1,132 @@
+[
+  {
+    "page": "home",
+    "url": "http://127.0.0.1:4132/",
+    "errors": 0,
+    "overflow": false,
+    "smallTargets": 1,
+    "hiddenTextReduced": 0,
+    "movingReduced": false,
+    "heroSettledMs": 3580,
+    "mobileLcpMs": 4200,
+    "mobileCls": 0,
+    "desktopFps": 60,
+    "mobileFps": 60,
+    "axeSerious": 1,
+    "axeViolations": [
+      "label-content-name-mismatch x1"
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": 0,
+    "invisibleFocus": 0,
+    "noHoverChange": 1,
+    "colorOnly": 0,
+    "idleMotion": false
+  },
+  {
+    "page": "projects",
+    "url": "http://127.0.0.1:4132/projects",
+    "errors": 0,
+    "overflow": false,
+    "smallTargets": 1,
+    "hiddenTextReduced": 0,
+    "movingReduced": false,
+    "heroSettledMs": 2609,
+    "mobileLcpMs": 1476,
+    "mobileCls": 0,
+    "desktopFps": 60,
+    "mobileFps": 61,
+    "axeSerious": 1,
+    "axeViolations": [
+      "label-content-name-mismatch x1"
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": 0,
+    "invisibleFocus": 0,
+    "noHoverChange": 3,
+    "colorOnly": 2,
+    "idleMotion": false
+  },
+  {
+    "page": "experience",
+    "url": "http://127.0.0.1:4132/experience",
+    "errors": 0,
+    "overflow": false,
+    "smallTargets": 1,
+    "hiddenTextReduced": 0,
+    "movingReduced": false,
+    "heroSettledMs": 2607,
+    "mobileLcpMs": 1416,
+    "mobileCls": 0,
+    "desktopFps": 60,
+    "mobileFps": 60,
+    "axeSerious": 1,
+    "axeViolations": [
+      "label-content-name-mismatch x1"
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": 0,
+    "invisibleFocus": 0,
+    "noHoverChange": 2,
+    "colorOnly": 0,
+    "idleMotion": false
+  },
+  {
+    "page": "stack",
+    "url": "http://127.0.0.1:4132/stack",
+    "errors": 0,
+    "overflow": false,
+    "smallTargets": 1,
+    "hiddenTextReduced": 0,
+    "movingReduced": false,
+    "heroSettledMs": 2627,
+    "mobileLcpMs": 1388,
+    "mobileCls": 0,
+    "desktopFps": 60,
+    "mobileFps": 60,
+    "axeSerious": 1,
+    "axeViolations": [
+      "label-content-name-mismatch x1"
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": 0,
+    "invisibleFocus": 0,
+    "noHoverChange": 3,
+    "colorOnly": 0,
+    "idleMotion": false
+  },
+  {
+    "page": "articles",
+    "url": "http://127.0.0.1:4132/articles",
+    "errors": 0,
+    "overflow": false,
+    "smallTargets": 1,
+    "hiddenTextReduced": 0,
+    "movingReduced": false,
+    "heroSettledMs": 2661,
+    "mobileLcpMs": 1408,
+    "mobileCls": 0,
+    "desktopFps": 57,
+    "mobileFps": 60,
+    "axeSerious": 1,
+    "axeViolations": [
+      "label-content-name-mismatch x1"
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": 0,
+    "invisibleFocus": 0,
+    "noHoverChange": 2,
+    "colorOnly": 0,
+    "idleMotion": false
+  },
+  {
+    "page": "contact",
+    "url": "http://127.0.0.1:4132/contact",
+    "shootFailed": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4132/contact"
+  },
+  {
+    "page": "404",
+    "url": "http://127.0.0.1:4132/__shoot-missing-page-1796201407149",
+    "shootFailed": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4132/__shoot-missing-page-1796201407149"
+  }
+]

@@ -1,0 +1,269 @@
+{
+  "url": "http://localhost:3100/articles",
+  "errors": [],
+  "failed": [],
+  "desktop": {
+    "loadMs": 168,
+    "loaderMs": null,
+    "settledMs": 2506,
+    "vitals": {
+      "lcpMs": 996,
+      "lcpElement": "h3.mt-4",
+      "cls": 0
+    },
+    "height": 1914,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Papers &\nPapers &\n\nfield notes\nfield notes."
+    ],
+    "smallTargets": [
+      "Skip to content 1x1",
+      "GitHub 40x17",
+      "LinkedIn 53x17",
+      "Medium 40x17",
+      "Back to top 89x17"
+    ],
+    "glHidden": [],
+    "title": "Articles | Mohit Kumar",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    },
+    "nav": {
+      "href": "/",
+      "scrollYAfter": 0,
+      "title": "Mohit Kumar | Software Engineer"
+    },
+    "idleMotion": false,
+    "idleAt": null
+  },
+  "mobile": {
+    "throttled": true,
+    "loadMs": 2535,
+    "loaderMs": null,
+    "settledMs": 4702,
+    "vitals": {
+      "lcpMs": 3900,
+      "lcpElement": "h3.mt-4",
+      "cls": 0
+    },
+    "height": 2688,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Papers &\nPapers &\n\nfield notes\nfield notes."
+    ],
+    "smallTargets": [
+      "Skip to content 1x1",
+      "GitHub 40x17",
+      "LinkedIn 53x17",
+      "Medium 40x17",
+      "Back to top 89x17"
+    ],
+    "glHidden": [],
+    "title": "Articles | Mohit Kumar",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    }
+  },
+  "files": [
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-00-firstpaint.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-01-hero.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-02-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-03-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-04-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-05-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-06-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-07-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-90-transition-a.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-90-transition-b.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-90-transition-c.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-91-after-nav.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\d-92-back.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\k-01-focus.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\k-02-focus.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\k-03-focus.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\k-04-focus.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-01-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-01-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-02-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-02-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-03-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-03-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-04-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-04-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-05-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-05-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-06-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-06-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-07-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-07-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-08-rest.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\h-08-hover.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\m-01-hero.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\m-02-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\m-03-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\m-04-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\m-05-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\m-06-scroll.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\r-01-hero.png",
+    "C:\\Users\\mohit\\Documents\\projects\\portfolio\\.jury\\127.0.0.1-3100\\shots\\articles\\r-02-mid.png"
+  ],
+  "notes": [
+    "desktop FPS runs headless on a software GPU: treat it as a floor, not a measurement of real hardware",
+    "mobile runs at 4x CPU slowdown on slow 4G: mobile.vitals and mobile.scrollFps are the numbers that count",
+    "loadMs: ms from navigation to the load event, null if it had not fired after 30 s (desktop) or 60 s (phone); a heavy page takes long, while visitors see content at vitals.lcpMs. loaderMs: ms until the #loader ended, null when the page has none",
+    "settledMs: ms from navigation by which the first screen stopped changing, never before the fixed wait. null: still changing at the cap, either a long intro or continuous motion (a live shader, video); d-01-hero / m-01-hero tell which. reduced.moving: the screen was still changing 1.5 s after load with reduced motion on"
+  ],
+  "keyboard": {
+    "stops": [
+      "a \"Skip to content\"",
+      "a \"MK mohit.\"",
+      "a \"Work\"",
+      "a \"Experience\"",
+      "a \"Stack\"",
+      "a \"Writing\"",
+      "a \"Contact\"",
+      "button \"Ctrl K\"",
+      "button \"Switch to light mode\"",
+      "a \"Résumé\"",
+      "a \"ACM ICDCN '26 PAPER FedMeet: Personalize\"",
+      "a \"ELSEVIER TCS PAPER Enhancing the resilie\""
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": [],
+    "invisibleFocus": [],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "button \"Ctrl K\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "backgroundColor",
+          "textDecorationColor",
+          "borderColor"
+        ]
+      },
+      {
+        "shot": "h-02",
+        "label": "button \"Switch to light mode\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "backgroundColor",
+          "textDecorationColor",
+          "borderColor"
+        ]
+      },
+      {
+        "shot": "h-03",
+        "label": "a \"ACM ICDCN '26 PAPER FedMeet: Personalize\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "translate"
+        ]
+      },
+      {
+        "shot": "h-04",
+        "label": "a \"MK mohit.\"",
+        "interactive": true,
+        "primary": true,
+        "react": "none",
+        "changed": []
+      },
+      {
+        "shot": "h-05",
+        "label": "a \"Work\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "borderColor"
+        ]
+      },
+      {
+        "shot": "h-06",
+        "label": "a \"Writing\"",
+        "interactive": true,
+        "primary": true,
+        "react": "none",
+        "changed": []
+      },
+      {
+        "shot": "h-07",
+        "label": "a \"Résumé\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "backgroundColor",
+          "textDecorationColor",
+          "borderColor"
+        ]
+      },
+      {
+        "shot": "h-08",
+        "label": "a \"GitHub\"",
+        "interactive": true,
+        "primary": false,
+        "react": "color",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "borderColor"
+        ]
+      }
+    ],
+    "noHoverChange": [
+      "h-04 a \"MK mohit.\"",
+      "h-06 a \"Writing\""
+    ],
+    "colorOnly": [
+      "h-01 button \"Ctrl K\"",
+      "h-02 button \"Switch to light mode\"",
+      "h-05 a \"Work\"",
+      "h-07 a \"Résumé\""
+    ],
+    "covered": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 0,
+    "moving": false
+  },
+  "a11y": {
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "count": 2,
+        "nodes": [
+          ".px-1\\.5",
+          "#base-ui-_R_uelbsnrb_"
+        ]
+      }
+    ],
+    "serious": 1,
+    "contrastNeedsReview": 12
+  }
+}

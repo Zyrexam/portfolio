@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Caper local Rust and WebAssembly agentic workspace preview">
+  <rect width="800" height="500" fill="#1C1813" />
+  <defs>
+    <pattern id="dots-caper" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DCCDAF" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#dots-caper)" />
+
+  <!-- Outer app frame -->
+  <rect x="44" y="38" width="712" height="424" rx="12" fill="#231E18" stroke="#DCCDAF" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Top window bar -->
+  <rect x="44" y="38" width="712" height="42" rx="12" fill="#2A241D" />
+  <rect x="44" y="68" width="712" height="12" fill="#2A241D" />
+  <line x1="44" y1="80" x2="756" y2="80" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <circle cx="70" cy="59" r="5" fill="#D83601" fill-opacity="0.85" />
+  <circle cx="88" cy="59" r="5" fill="#DCCDAF" fill-opacity="0.25" />
+  <circle cx="106" cy="59" r="5" fill="#DCCDAF" fill-opacity="0.25" />
+  <text x="132" y="63" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">caper · single-process workspace</text>
+  <rect x="572" y="48" width="166" height="22" rx="5" fill="#7A4BD6" fill-opacity="0.22" stroke="#9F7AEA" stroke-opacity="0.55" />
+  <text x="586" y="63" fill="#DDD0FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">127.0.0.1 loopback</text>
+
+  <!-- Sidebar -->
+  <line x1="236" y1="80" x2="236" y2="462" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="68" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">CONVERSATION TREE</text>
+
+  <!-- Branch graph -->
+  <line x1="80" y1="138" x2="80" y2="254" stroke="#9F7AEA" stroke-width="2" />
+  <path d="M80 176 C80 192, 106 190, 106 206 L106 236" stroke="#DCCDAF" stroke-opacity="0.45" stroke-width="1.5" />
+  <circle cx="80" cy="138" r="5" fill="#9F7AEA" />
+  <text x="96" y="142" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">root · prompt</text>
+  <circle cx="80" cy="176" r="4.5" fill="#9F7AEA" />
+  <text x="96" y="180" fill="#DDD0FA" font-family="system-ui, sans-serif" font-size="12.5">branch / rust-wasm</text>
+  <circle cx="106" cy="212" r="4" fill="#D83601" />
+  <text x="120" y="216" fill="#C9BCA4" font-family="system-ui, sans-serif" font-size="12">branch / sandbox-a</text>
+  <circle cx="80" cy="254" r="4.5" fill="#9F7AEA" />
+  <text x="96" y="258" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="12.5">agent / opencode-cli</text>
+
+  <!-- Storage box -->
+  <rect x="64" y="302" width="152" height="136" rx="8" fill="#1C1813" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="78" y="326" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">LOCAL STATE</text>
+  <text x="78" y="352" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">.caper/state.db</text>
+  <text x="78" y="376" fill="#A69882" font-family="system-ui, sans-serif" font-size="12">• SQLite persistence</text>
+  <text x="78" y="398" fill="#A69882" font-family="system-ui, sans-serif" font-size="12">• Projects &amp; sandboxes</text>
+  <text x="78" y="420" fill="#A69882" font-family="system-ui, sans-serif" font-size="12">• Single-user · no auth</text>
+
+  <!-- Main Workspace -->
+  <text x="266" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">EMBEDDED AGENT HARNESS</text>
+
+  <!-- Prompt message -->
+  <rect x="266" y="130" width="462" height="58" rx="8" fill="#2B251E" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="284" y="154" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">USER · BRANCH #2</text>
+  <text x="284" y="174" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5">Fork this sandbox and verify SQLite migration in Rust + WASM.</text>
+
+  <!-- Tool trace block -->
+  <rect x="266" y="204" width="462" height="138" rx="8" fill="#191511" stroke="#7A4BD6" stroke-opacity="0.5" stroke-width="1.5" />
+  <rect x="284" y="222" width="128" height="22" rx="4" fill="#7A4BD6" fill-opacity="0.25" />
+  <text x="294" y="237" fill="#DDD0FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">STREAMING TOOLS</text>
+  <text x="424" y="237" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">OpenAI API / OpenCode CLI</text>
+
+  <text x="284" y="268" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">[1] sandbox.fork("rust-wasm")          ok</text>
+  <text x="284" y="292" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">[2] sqlite.exec("migrations/004.sql")  ok</text>
+  <text x="284" y="316" fill="#DDD0FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">[3] wasm.compile_ui()                  streaming...</text>
+
+  <!-- Bottom runtime pills -->
+  <rect x="266" y="362" width="144" height="76" rx="8" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="282" y="388" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">FRONTEND</text>
+  <text x="282" y="410" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Rust → WASM</text>
+  <text x="282" y="427" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">One toolchain</text>
+
+  <rect x="425" y="362" width="144" height="76" rx="8" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="441" y="388" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">SERVER</text>
+  <text x="441" y="410" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Rust Loopback</text>
+  <text x="441" y="427" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">Single binary</text>
+
+  <rect x="584" y="362" width="144" height="76" rx="8" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="600" y="388" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">AUTOMATIONS</text>
+  <text x="600" y="410" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Multi-Agent</text>
+  <text x="600" y="427" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">Local runs</text>
+</svg>
