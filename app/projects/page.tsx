@@ -27,11 +27,11 @@ export default function ProjectsPage() {
           Selected work
         </h2>
 
-        <ol className="mt-6 space-y-12">
+        <ol className="mt-4">
           {featured.map((project, index) => {
             const slug = projectSlug(project);
             return (
-              <li key={project.title}>
+              <li key={project.title} className="project-item -mx-2 px-2 pt-5 pb-0.5">
                 {project.image ? (
                   <Link
                     href={`/projects/${slug}`}
