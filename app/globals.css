@@ -291,6 +291,16 @@
   margin-top: 1.25rem;
 }
 
+.project-item {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--foreground) 28%, transparent),
+    color-mix(in srgb, var(--foreground) 28%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-size: calc(100% - 1rem) 1px;
+  background-position: center top;
+}
+
 .writing-item {
   position: relative;
   display: grid;
