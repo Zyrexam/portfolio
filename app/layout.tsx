@@ -1,61 +1,79 @@
-import type { Metadata } from "next";
-import { Geist, Inter, JetBrains_Mono } from "next/font/google";
-import { MotionConfig } from "motion/react";
+import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { CommandMenu } from "@/components/ui/command-menu";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Header } from "@/components/header";
+import { SiteFooter } from "@/components/site-footer";
+import { GITHUB, LEETCODE, LINKEDIN, MEDIUM, TWITTER } from "@/lib/links";
 
-const inter = Inter({
-  variable: "--font-inter",
+const plex = IBM_Plex_Sans({
+  variable: "--font-plex",
   subsets: ["latin"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
+const description =
+  "Aspiring software development engineer building backend and AI systems. IIT Jodhpur '26. Distributed systems, durable workflows, and applied AI.";
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jet",
-  subsets: ["latin"],
-  display: "swap",
-});
+export const viewport: Viewport = {
+  themeColor: "#dccdaf",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
-  title: "Mohit Kumar | Software Engineer",
-  description:
-    "Software engineer building distributed systems, async pipelines, and payment-grade APIs where reliability, performance, and clean design meet. IIT Jodhpur '26.",
+  metadataBase: new URL("https://mohitkumar-six.vercel.app"),
+  title: {
+    default: "Mohit Kumar",
+    template: "%s | Mohit Kumar",
+  },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Mohit Kumar",
+    description,
+    type: "profile",
+    locale: "en_IN",
+    siteName: "Mohit Kumar",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mohit Kumar",
+    description,
+  },
+};
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Mohit Kumar",
+  jobTitle: "Software Development Engineer",
+  alumniOf: "IIT Jodhpur",
+  url: "https://mohitkumar-six.vercel.app",
+  sameAs: [GITHUB, LINKEDIN, TWITTER, LEETCODE, MEDIUM],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${inter.variable} ${geist.variable} ${jetbrains.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+    <html lang="en" className={`${plex.variable} h-full antialiased`}>
+      <body className="min-h-full">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[4px] focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-background"
         >
           Skip to content
         </a>
+        <div className="shell flex min-h-screen flex-col">
+          <Header />
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
         <script
-          dangerouslySetInnerHTML={{
-            __html:
-              '(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t}}catch(e){}})();',
-          }}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
         />
-        <SmoothScroll />
-        <CommandMenu />
-        <MotionConfig reducedMotion="user">
-          <TooltipProvider>{children}</TooltipProvider>
-        </MotionConfig>
       </body>
     </html>
   );

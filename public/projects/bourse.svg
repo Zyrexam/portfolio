@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Bourse Go exchange matching engine and double-entry ledger architecture preview">
+  <rect width="800" height="500" fill="#1C1813" />
+  <defs>
+    <pattern id="dots-bourse" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DCCDAF" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#dots-bourse)" />
+
+  <!-- Outer frame -->
+  <rect x="44" y="38" width="712" height="424" rx="12" fill="#231E18" stroke="#DCCDAF" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Top bar -->
+  <rect x="44" y="38" width="712" height="42" rx="12" fill="#2A241D" />
+  <rect x="44" y="68" width="712" height="12" fill="#2A241D" />
+  <line x1="44" y1="80" x2="756" y2="80" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="68" y="63" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">bourse · matching engine &amp; double-entry ledger</text>
+  <rect x="598" y="48" width="136" height="22" rx="5" fill="#B45309" fill-opacity="0.28" stroke="#F59E0B" stroke-opacity="0.5" />
+  <text x="613" y="63" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">integer cents</text>
+
+  <!-- Architecture pipeline strip -->
+  <text x="68" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">DETERMINISTIC ORDER PIPELINE</text>
+
+  <rect x="68" y="128" width="142" height="68" rx="8" fill="#2B251E" stroke="#DCCDAF" stroke-opacity="0.16" />
+  <text x="82" y="152" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">REST Gateway</text>
+  <text x="82" y="172" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Signed + Hold</text>
+
+  <path d="M210 162 L236 162" stroke="#F59E0B" stroke-width="1.8" />
+  <polygon points="234,157 244,162 234,167" fill="#F59E0B" />
+
+  <rect x="244" y="128" width="160" height="68" rx="8" fill="#191511" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="258" y="152" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Matching Engine</text>
+  <text x="258" y="172" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">1 goroutine / book</text>
+
+  <path d="M404 162 L430 162" stroke="#F59E0B" stroke-width="1.8" />
+  <polygon points="428,157 438,162 428,167" fill="#F59E0B" />
+
+  <rect x="438" y="128" width="136" height="68" rx="8" fill="#2B251E" stroke="#DCCDAF" stroke-opacity="0.16" />
+  <text x="452" y="152" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">WAL + Kafka</text>
+  <text x="452" y="172" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Idempotent outbox</text>
+
+  <path d="M574 162 L600 162" stroke="#F59E0B" stroke-width="1.8" />
+  <polygon points="598,157 608,162 598,167" fill="#F59E0B" />
+
+  <rect x="608" y="128" width="124" height="68" rx="8" fill="#2B251E" stroke="#DCCDAF" stroke-opacity="0.16" />
+  <text x="622" y="152" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Postgres</text>
+  <text x="622" y="172" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Double-entry</text>
+
+  <!-- Left Bottom: Order book -->
+  <rect x="68" y="220" width="320" height="218" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="86" y="246" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1">ORDER BOOK · WEBSOCKET DEPTH</text>
+
+  <text x="86" y="274" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">SIDE</text>
+  <text x="166" y="274" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">PRICE (CENTS)</text>
+  <text x="314" y="274" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">QTY</text>
+
+  <rect x="84" y="286" width="288" height="26" rx="4" fill="#D83601" fill-opacity="0.14" />
+  <text x="92" y="303" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">ASK</text>
+  <text x="166" y="303" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">10050</text>
+  <text x="314" y="303" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">120</text>
+
+  <rect x="84" y="318" width="288" height="26" rx="4" fill="#D83601" fill-opacity="0.08" />
+  <text x="92" y="335" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">ASK</text>
+  <text x="166" y="335" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">10025</text>
+  <text x="314" y="335" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">85</text>
+
+  <line x1="84" y1="354" x2="372" y2="354" stroke="#DCCDAF" stroke-opacity="0.16" stroke-dasharray="4 4" />
+
+  <rect x="84" y="364" width="288" height="26" rx="4" fill="#0F766E" fill-opacity="0.22" />
+  <text x="92" y="381" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">BID</text>
+  <text x="166" y="381" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">10000</text>
+  <text x="314" y="381" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">200</text>
+
+  <rect x="84" y="396" width="288" height="26" rx="4" fill="#0F766E" fill-opacity="0.14" />
+  <text x="92" y="413" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">BID</text>
+  <text x="166" y="413" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">9980</text>
+  <text x="314" y="413" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">140</text>
+
+  <!-- Right Bottom: Journal & Double-Entry Ledger -->
+  <rect x="412" y="220" width="320" height="218" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="430" y="246" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1">LEDGER &amp; REPLAY GUARANTEES</text>
+
+  <text x="430" y="280" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">WAL seq #4819 → gRPC match</text>
+  <text x="430" y="306" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">DR  buyer_hold       -10000</text>
+  <text x="430" y="330" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">CR  seller_balance   +10000</text>
+  <line x1="430" y1="350" x2="712" y2="350" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="430" y="376" fill="#A69882" font-family="system-ui, sans-serif" font-size="12.5">• Journal acts as source of truth &amp; outbox</text>
+  <text x="430" y="399" fill="#A69882" font-family="system-ui, sans-serif" font-size="12.5">• Crash replay never publishes twice</text>
+  <text x="430" y="422" fill="#A69882" font-family="system-ui, sans-serif" font-size="12.5">• Streams depth, trades, and candles</text>
+</svg>
