@@ -1,0 +1,191 @@
+**TL;DR:** I built a scheduled, serverless bot that uses AWS Lambda, OpenAI, and Twitter API v2 to publish a developer tweet every Monday for almost no infrastructure cost.
+
+I kept making the same promise to myself: post something useful for developers every week.
+
+The promise usually lasted until the week got busy.
+
+Writing one short post was never the hard part. Remembering to write it, checking the character count, choosing a topic, and publishing it on schedule turned a small habit into another task on my list.
+
+So I built a small serverless bot to handle the routine.
+
+Every Monday at 3:30 PM IST, an AWS EventBridge rule triggers a Node.js 20 Lambda function in the Mumbai region. The function loads its secrets, asks GPT-4o-mini for a developer-focused tweet, checks that the result stays under Twitter's 280-character limit, and publishes it through Twitter API v2.
+
+The AWS infrastructure costs about $0.00 per month within the free tier. OpenAI costs roughly $0.0004 per tweet at the current prompt size. SSM Parameter Store API calls are free for Standard parameters, so the five secret reads per weekly run add nothing to the bill.
+
+That sounds simple. The final handler is short. The difficult part lived in initialization order, token permissions, and infrastructure state.
+
+## The architecture
+
+The production flow has five parts:
+
+1. EventBridge triggers the Lambda every Monday at 3:30 PM IST.
+2. Lambda reads encrypted values from AWS Systems Manager Parameter Store.
+3. OpenAI generates a short developer tweet.
+4. The handler rejects empty output or anything longer than 280 characters.
+5. Twitter API v2 publishes the tweet.
+
+The project uses TypeScript, AWS CDK v2, esbuild, pnpm, and Node.js 20. Lambda runs with 128 MB of memory and a 90-second timeout. Its IAM policy only grants `ssm:GetParameter` for the `/twitter-bot/*` parameter path.
+
+The full source is available at [github.com/Zyrexam/serverless-twitter-bot](https://github.com/Zyrexam/serverless-twitter-bot).
+
+The repository also includes a SourceCodeShots integration. SourceCodeShots is an API that turns source code into styled PNG images for sharing. I left that integration disabled in the current scheduled handler while the text-only flow remains the stable path. The image workflow can be enabled without changing the scheduling or secret-management design.
+
+## The first design decision: keep credentials out of the stack
+
+The bot needs five secrets:
+
+- `OPENAI_API_KEY`
+- `CONSUMER_KEY`
+- `CONSUMER_KEY_SECRET`
+- `ACCESS_KEY`
+- `ACCESS_KEY_SECRET`
+
+I store them as SSM SecureString parameters instead of putting real values into Lambda environment variables.
+
+CloudFormation rejected my first attempt with an error about SSM secure references. That refusal is useful. A decrypted secret should not end up in CloudFormation metadata just because a Lambda needs it.
+
+The Lambda fetches each value at runtime:
+
+```ts
+const command = new GetParameterCommand({
+  Name: parameterName,
+  WithDecryption: true,
+});
+
+const response = await ssmClient.send(command);
+return response.Parameter?.Value || '';
+```
+
+The handler calls `loadSecrets()` before it asks OpenAI or Twitter to do anything. Locally, the project reads values from `.env`; inside Lambda, it loads the encrypted parameters from SSM.
+
+## The bug that explained the whole system
+
+My first production failure looked like an authentication problem:
+
+```text
+401 Incorrect API key provided: PLACEHOLDER
+```
+
+The real key existed in SSM. The Lambda had fetched it. I still got the placeholder.
+
+The reason was initialization order. I had created the OpenAI client at module load time, before the handler loaded the secrets. The client captured the placeholder value and kept using it.
+
+The fix was lazy initialization:
+
+```ts
+let openaiClient: OpenAI | null = null;
+
+function getClient(): OpenAI {
+  if (!openaiClient) {
+    const apiKey = process.env.OPENAI_API_KEY;
+
+    if (!apiKey || apiKey === 'PLACEHOLDER') {
+      throw new Error('OPENAI_API_KEY is missing');
+    }
+
+    openaiClient = new OpenAI({ apiKey, timeout: 10000 });
+  }
+
+  return openaiClient;
+}
+```
+
+The Twitter client follows the same pattern. When credentials arrive at runtime, create clients after the credentials arrive.
+
+## The token that refused to learn
+
+After fixing the secret-loading bug, Twitter returned a different failure:
+
+```text
+403
+x-access-level: read
+```
+
+The app settings showed Read and write permissions, so I assumed the code was wrong. It was not.
+
+Twitter tokens are snapshots of the permissions available when they were generated. Changing the app permissions does not upgrade an old token. I had to save the new permissions, generate fresh access tokens, and confirm that the generated credentials belonged to a Read and write configuration.
+
+The lesson is easy to miss: change permissions first, then create tokens. Check the token's access level before debugging the request code.
+
+## A billing error wearing a developer costume
+
+One test reached Twitter successfully, authenticated correctly, and then failed with:
+
+```text
+402 Payment Required, credits depleted
+```
+
+That was not an API integration bug. It was an exhausted posting allowance. Rewriting the OAuth code would not have helped.
+
+The useful fix was better logging. For a failed post, the bot records the error message, code, HTTP status, response data, and headers. A log entry such as `status: 402` with `message: "credits depleted"` makes the billing condition clear instead of leaving an unexplained crash.
+
+External limits belong in the operating model of an automation project. A passing unit test cannot tell you whether a provider still has credits.
+
+## The infrastructure mistake I should have avoided
+
+At one point, I deleted a Lambda resource manually from the AWS console. CloudFormation still believed it owned that resource, so the stack became stuck in `DELETE_FAILED`.
+
+The recovery involved retrying the deletion and retaining the orphaned policy. The cleaner solution would have been to use the project command:
+
+```bash
+pnpm cdk:destroy
+```
+
+When infrastructure comes from code, its lifecycle should come from code too. Manual console edits create state that the next deployment has to explain.
+
+## The smaller bugs still mattered
+
+The larger failures got the headlines, but several small problems also shaped the design:
+
+- A tweet longer than 280 characters was rejected by the handler before Twitter saw it.
+- A missing model name led me to check the account's available models and use `gpt-4o-mini`.
+- Missing pnpm binary links made `tsc` appear unavailable until the dependencies were reinstalled.
+- A malformed `package.json` broke the toolchain before the application code ran.
+- Windows process behavior made explicit exit handling less reliable than returning a failed promise and setting the exit code.
+
+None of these problems required a large framework. They required clear boundaries and useful error messages.
+
+## Run the project locally
+
+Install the dependencies and build the TypeScript project:
+
+```bash
+git clone https://github.com/Zyrexam/serverless-twitter-bot.git
+cd serverless-twitter-bot
+pnpm install
+pnpm build
+```
+
+For local execution, create a `.env` file with the five credentials listed above and run:
+
+```bash
+pnpm post-tweet
+```
+
+For AWS deployment, configure the CLI, bootstrap CDK once in `ap-south-1`, create the SSM parameters under `/twitter-bot/`, and deploy:
+
+```bash
+aws configure
+npx cdk bootstrap aws://ACCOUNT_ID/ap-south-1
+pnpm cdk:deploy
+```
+
+To remove the stack later, use:
+
+```bash
+pnpm cdk:destroy
+```
+
+Once the bot is deployed and posting reliably, the next improvements are about memory, observability, and avoiding duplicate content.
+
+## What I would add next
+
+The bot is stateless. It does not remember which tweets it has already posted, so duplicate prevention would need a small DynamoDB table containing tweet hashes or generated-content IDs.
+
+I would also add a dry-run mode, provider-aware retry handling, and a metric for successful posts, rejected posts, and exhausted credits. Those additions would make the bot easier to trust over months rather than days.
+
+The main surprise was not that a few lines of code could publish a tweet. It was how much reliability came from the surrounding decisions: load secrets at the right time, initialize clients lazily, validate provider permissions, log external failures, and let infrastructure tools manage their own resources.
+
+That is the part of automation people rarely see in a finished repository. It is also the part that keeps the repository running.
+
+**What small task would you automate if it could show up for you every week?**

@@ -21,6 +21,9 @@ export function SiteFooter() {
           <a href={MEDIUM} target="_blank" rel="noreferrer noopener" className="text-link">
             Medium
           </a>
+          <a href="/contact" className="text-link">
+            Contact
+          </a>
         </nav>
       </div>
       <p className="meta mt-3">

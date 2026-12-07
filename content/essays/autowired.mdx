@@ -1,0 +1,82 @@
+I was building VideoScale, a distributed video transcoding pipeline (Spring Boot + Kafka + MinIO + Postgres), when I noticed yellow squiggles all over my controllers. Eight of them, across five classes. Every single one sat on top of a `@Autowired` field.
+
+Nothing was broken. Uploads worked, jobs processed, tests passed. That's exactly why I almost ignored them — and exactly why you shouldn't.
+
+## The code every tutorial taught me
+
+This is my actual `VideoController` before the fix:
+
+```java
+@RestController
+@RequestMapping("/api/videos")
+public class VideoController {
+
+  @Autowired
+  private VideoStorageService storageService;
+
+  @Autowired
+  private KafkaProducerService kafkaProducerService;
+
+  @Autowired
+  private VideoJobRepository videoJobRepository;
+
+  // …
+}
+```
+
+If you've written Spring, you've written this. It's in nearly every tutorial because it optimizes for one thing: seeing it work in five minutes. Two lines per dependency, no constructor to maintain. I copied it without a single thought — and I'd bet most of us did.
+
+## Three things wrong with code that works
+
+Let's frame it precisely: the annotation isn't the problem, the placement is. On a field, `@Autowired` uses reflection to set a private attribute, and that costs you three things:
+
+**1. Your dependencies go invisible.** Nothing in the class's public contract says "I need storage, Kafka, and a repository to function." A new teammate (or future you) must read the field list to discover what the object needs. The constructor — the one place Java guarantees runs before the object exists — says nothing.
+
+**2. You can't build the object yourself.** This is the one that converted me:
+
+```java
+// Compiles. Then dies with NullPointerException.
+var controller = new VideoController();
+```
+
+Three null fields, zero warnings from the compiler. The only ways to fill them are a running Spring container or reflection hacks — meaning a "unit" test for this plain class needs a framework to exist. That's backwards.
+
+**3. Nothing is final.** The fields can be reassigned after construction. Your object is never provably fully-initialized; it's fully-initialized by convention, and conventions are exactly what break at 2 AM.
+
+## The after: no annotation at all
+
+```java
+public class VideoController {
+  private final VideoStorageService storageService;
+  private final KafkaProducerService kafkaProducerService;
+  private final VideoJobRepository videoJobRepository;
+
+  public VideoController(VideoStorageService storageService,
+                         KafkaProducerService kafkaProducerService,
+                         VideoJobRepository videoJobRepository) {
+    this.storageService = storageService;
+    this.kafkaProducerService = kafkaProducerService;
+    this.videoJobRepository = videoJobRepository;
+  }
+
+  // ...
+}
+```
+
+Since Spring 4.3, a single constructor is used for injection automatically — `@Autowired` on it would be pure noise. Three parameters, three `final` fields, impossible to construct half-broken. And the test that was impossible before:
+
+```java
+var controller = new VideoController(mockStorage, mockProducer, mockRepo);
+```
+
+No context. No reflection. No Spring. Just Java.
+
+## The takeaway I keep
+
+I didn't fix a bug that day. I fixed eight future bugs — the kind where I add a fourth dependency in three months, write a test without the container, and spend an afternoon staring at nulls.
+
+Here's my rule now: **the compiler proves syntax; the IDE hints at design.**
+
+Yellow squiggles are the only feedback loop a solo developer has for code that runs but lies. I treat the Problems panel as a todo list, not wallpaper.
+
+What's the warning you've been ignoring? It's probably right too.

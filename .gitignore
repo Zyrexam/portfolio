@@ -45,14 +45,17 @@ next-env.d.ts
 *.png
 *.log
 
-# project-specific
-ui-research/*
-arena_spec.md
 
 # local verification artifacts (never ship these)
 verify-*
 scripts/*
 
 # archived non-code assets
-archive/
-chiang-inspired-build/
+AGENTS.md
+strategy.md
+.audit/
+.jury/
+.impeccable/
+PRODUCT.md
+
+

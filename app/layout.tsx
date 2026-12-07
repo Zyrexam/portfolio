@@ -13,7 +13,7 @@ const plex = IBM_Plex_Sans({
 });
 
 const description =
-  "Aspiring software development engineer building backend and AI systems. IIT Jodhpur '26. Distributed systems, durable workflows, and applied AI.";
+  "Software engineer (IIT Jodhpur '26) building reliable backend systems, durable workflows, and applied AI. Go, Java, Rust, and Python.";
 
 export const viewport: Viewport = {
   themeColor: "#dccdaf",
@@ -23,13 +23,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://mohitkumar-six.vercel.app"),
   title: {
-    default: "Mohit Kumar",
+    default: "Mohit Kumar — Backend and distributed systems",
     template: "%s | Mohit Kumar",
   },
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Mohit Kumar",
+    title: "Mohit Kumar — Backend and distributed systems",
     description,
     type: "profile",
     locale: "en_IN",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohit Kumar",
+    title: "Mohit Kumar — Backend and distributed systems",
     description,
   },
 };
@@ -47,7 +47,7 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Mohit Kumar",
-  jobTitle: "Software Development Engineer",
+  jobTitle: "Software Engineer",
   alumniOf: "IIT Jodhpur",
   url: "https://mohitkumar-six.vercel.app",
   sameAs: [GITHUB, LINKEDIN, TWITTER, LEETCODE, MEDIUM],
@@ -55,11 +55,15 @@ const person = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${plex.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${plex.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[4px] focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-background"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-background"
         >
           Skip to content
         </a>

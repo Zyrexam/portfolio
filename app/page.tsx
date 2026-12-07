@@ -1,18 +1,17 @@
 import Link from "next/link";
 import { WorkList } from "@/components/work-list";
-import { ExperienceEntry, TIMELINE } from "@/components/experience";
-import { PROJECTS, projectSlug } from "@/lib/projects";
+import { ExperienceEntry, FEATURED_EXPERIENCE } from "@/components/experience";
+import { PROJECTS } from "@/lib/projects";
 import { GITHUB, LINKEDIN, RESUME, TWITTER } from "@/lib/links";
 
-const FEATURED = ["caper", "videoscale", "workflow-engine"];
-
 export default function Home() {
-  const featured = PROJECTS.filter((project) => FEATURED.includes(projectSlug(project)));
+  const featured = PROJECTS.filter((project) => project.featured).slice(0, 3);
 
   return (
     <>
       <section>
         <h1 className="text-[clamp(1.35rem,5.4vw,2.05rem)]">Hi, I&apos;m Mohit Kumar.</h1>
+        <p className="meta mt-1">Backend and distributed systems · Go, Java, Rust, Python</p>
 
         <nav aria-label="Social links" className="mt-2 flex items-center gap-2.5">
           <a
@@ -21,7 +20,7 @@ export default function Home() {
             rel="noreferrer noopener"
             aria-label="GitHub"
             title="GitHub"
-            className="inline-flex size-7 items-center justify-center rounded-[4px] text-foreground/85 transition-colors hover:text-accent motion-reduce:transition-none"
+            className="inline-flex size-7 items-center justify-center rounded-sm text-foreground/85 transition-colors hover:text-accent motion-reduce:transition-none"
           >
             <svg
               width="21"
@@ -39,7 +38,7 @@ export default function Home() {
             rel="noreferrer noopener"
             aria-label="LinkedIn"
             title="LinkedIn"
-            className="inline-flex size-7 items-center justify-center rounded-[4px] text-foreground/85 transition-colors hover:text-accent motion-reduce:transition-none"
+            className="inline-flex size-7 items-center justify-center rounded-sm text-foreground/85 transition-colors hover:text-accent motion-reduce:transition-none"
           >
             <svg
               width="20"
@@ -57,7 +56,7 @@ export default function Home() {
             rel="noreferrer noopener"
             aria-label="X (Twitter)"
             title="X (Twitter)"
-            className="inline-flex size-7 items-center justify-center rounded-[4px] text-foreground/85 transition-colors hover:text-accent motion-reduce:transition-none"
+            className="inline-flex size-7 items-center justify-center rounded-sm text-foreground/85 transition-colors hover:text-accent motion-reduce:transition-none"
           >
             <svg
               width="19"
@@ -73,9 +72,9 @@ export default function Home() {
 
         <div className="mt-5 space-y-3.5">
           <p>
-            I&apos;m an aspiring software development engineer (IIT Jodhpur &apos;26) building
-            reliable backend systems, distributed workflows, and applied AI. Most of my work is
-            keeping uploads, queues, and payments from losing state when things fail.
+            I&apos;m a software engineer (IIT Jodhpur &apos;26) building reliable backend
+            systems, distributed workflows, and applied AI. Most of my work is keeping uploads,
+            queues, and payments from losing state when things fail.
           </p>
           <p>
             That spans a durable Go workflow engine, a Kafka video pipeline, a Rust agent
@@ -91,7 +90,19 @@ export default function Home() {
           </p>
         </div>
 
-        <p className="meta mt-5">Sikar, India · available for full-time</p>
+        <p className="mt-4 text-[0.95rem]">
+          Currently building{" "}
+          <Link href="/projects/caper" className="text-link">
+            Caper
+          </Link>{" "}
+          and{" "}
+          <Link href="/projects/workflow-engine" className="text-link">
+            Workflow-Engine
+          </Link>
+          .
+        </p>
+
+        <p className="meta mt-3">Sikar, India · open to full-time roles</p>
       </section>
 
       <section className="mt-12" aria-labelledby="home-projects">
@@ -111,7 +122,7 @@ export default function Home() {
           Experience
         </h2>
         <div className="mt-5">
-          <ExperienceEntry entry={TIMELINE[1]} level={3} />
+          <ExperienceEntry entry={FEATURED_EXPERIENCE} level={3} />
         </div>
         <Link href="/experience" className="text-link mt-6 inline-block">
           All experience
