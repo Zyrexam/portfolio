@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Summon private rooms with encrypted chat, WebRTC mesh video, and on-demand AI assistant preview">
+  <rect width="800" height="500" fill="#1C1813" />
+  <defs>
+    <pattern id="dots-summon" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DCCDAF" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#dots-summon)" />
+
+  <!-- Outer frame -->
+  <rect x="44" y="38" width="712" height="424" rx="12" fill="#231E18" stroke="#DCCDAF" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Top bar -->
+  <rect x="44" y="38" width="712" height="42" rx="12" fill="#2A241D" />
+  <rect x="44" y="68" width="712" height="12" fill="#2A241D" />
+  <line x1="44" y1="80" x2="756" y2="80" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="68" y="63" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">summon · private rooms · relay sees ciphertext only</text>
+  <rect x="560" y="48" width="176" height="22" rx="5" fill="#A23D7D" fill-opacity="0.28" stroke="#F0A8D0" stroke-opacity="0.55" />
+  <text x="574" y="63" fill="#FBCFE8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">AES-256-GCM · WebRTC mesh</text>
+
+  <!-- Members -->
+  <text x="68" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">ROOM · 3 OF 6 PEERS</text>
+  <rect x="64" y="126" width="216" height="86" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="80" y="152" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">MEMBER A</text>
+  <text x="80" y="174" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">browser keyring</text>
+  <text x="80" y="194" fill="#F0A8D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">AES-256-GCM</text>
+
+  <rect x="292" y="126" width="216" height="86" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="308" y="152" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">MEMBER B</text>
+  <text x="308" y="174" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">browser keyring</text>
+  <text x="308" y="194" fill="#F0A8D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">AES-256-GCM</text>
+
+  <rect x="520" y="126" width="216" height="86" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="536" y="152" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">MEMBER C</text>
+  <text x="536" y="174" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">browser keyring</text>
+  <text x="536" y="194" fill="#F0A8D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">AES-256-GCM</text>
+
+  <!-- Relay -->
+  <text x="68" y="242" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">RELAY · SIGNALING + STORAGE</text>
+  <rect x="64" y="256" width="432" height="106" rx="8" fill="#191511" stroke="#A23D7D" stroke-opacity="0.5" stroke-width="1.5" />
+  <text x="80" y="284" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">ciphertext · sessionId | msgId | senderId</text>
+  <text x="80" y="308" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">session auth · Postgres metadata</text>
+  <text x="80" y="332" fill="#F0A8D0" font-family="system-ui, sans-serif" font-size="11.5">plaintext never leaves the browsers</text>
+  <text x="80" y="352" fill="#A69882" font-family="system-ui, sans-serif" font-size="10.5">sessions and chat survive reloads and restarts</text>
+
+  <!-- AI assistant -->
+  <text x="520" y="242" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">@AI · ON DEMAND</text>
+  <rect x="514" y="256" width="222" height="106" rx="8" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="530" y="284" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">not a room member</text>
+  <text x="530" y="306" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">answers when summoned</text>
+  <text x="530" y="328" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">5 calls/min · 60/day</text>
+  <text x="530" y="346" fill="#A69882" font-family="system-ui, sans-serif" font-size="10.5">questions under 500 chars</text>
+
+  <!-- Mesh strip -->
+  <rect x="64" y="382" width="672" height="46" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="80" y="402" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">WEBRTC MESH</text>
+  <text x="80" y="419" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="11.5">video peer-to-peer · the relay handles signaling only</text>
+  <circle cx="600" cy="405" r="5" fill="#A23D7D" />
+  <circle cx="624" cy="405" r="5" fill="#DCCDAF" fill-opacity="0.35" />
+  <circle cx="648" cy="405" r="5" fill="#DCCDAF" fill-opacity="0.35" />
+  <circle cx="672" cy="405" r="5" fill="#A23D7D" fill-opacity="0.5" />
+  <circle cx="696" cy="405" r="5" fill="#DCCDAF" fill-opacity="0.35" />
+  <circle cx="720" cy="405" r="5" fill="#A23D7D" fill-opacity="0.5" />
+
+  <!-- Footer -->
+  <text x="68" y="448" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">room key stays with members · leaving does not revoke it</text>
+</svg>

@@ -99,9 +99,58 @@ export function ExperienceEntry({
 
 export function Experience() {
   return (
-    <div className="chronology">
-      {TIMELINE.map((entry) => (
-        <ExperienceEntry key={entry.role} entry={entry} />
+    <div className="xp">
+      {TIMELINE.map((entry, index) => (
+        <details key={entry.role} className="xp-item" open={index === 0}>
+          <summary className="xp-summary">
+            <span className="xp-node" aria-hidden="true" />
+            <span className="xp-head">
+              <span className="xp-role">{entry.role}</span>
+              <span className="xp-meta">
+                <span>{entry.org}</span>
+                <span className="xp-sep" aria-hidden="true" />
+                <span>{entry.location}</span>
+                <span className="xp-sep" aria-hidden="true" />
+                <span>{entry.range}</span>
+              </span>
+            </span>
+            <svg
+              className="xp-chevron"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+
+          <div className="xp-body">
+            {entry.meta ? <p className="xp-note">{entry.meta}</p> : null}
+            <ul>
+              {entry.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+            {entry.link ? (
+              <p className="mt-3">
+                <a
+                  href={entry.link.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-link"
+                >
+                  {entry.link.label} ↗
+                </a>
+              </p>
+            ) : null}
+          </div>
+        </details>
       ))}
     </div>
   );

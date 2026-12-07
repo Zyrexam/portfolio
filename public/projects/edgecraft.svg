@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="EdgeCraft CDN simulator topology with consistent hashing, edge caches, and origin preview">
+  <rect width="800" height="500" fill="#1C1813" />
+  <defs>
+    <pattern id="dots-edge" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DCCDAF" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#dots-edge)" />
+
+  <!-- Outer frame -->
+  <rect x="44" y="38" width="712" height="424" rx="12" fill="#231E18" stroke="#DCCDAF" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Top bar -->
+  <rect x="44" y="38" width="712" height="42" rx="12" fill="#2A241D" />
+  <rect x="44" y="68" width="712" height="12" fill="#2A241D" />
+  <line x1="44" y1="80" x2="756" y2="80" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="68" y="63" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">edgecraft · cdn simulator · zipf 1.2 · seed 42</text>
+  <rect x="566" y="48" width="170" height="22" rx="5" fill="#3452A0" fill-opacity="0.32" stroke="#93C5FD" stroke-opacity="0.55" />
+  <text x="580" y="63" fill="#BFDBFE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">3 edges · 100k requests</text>
+
+  <!-- Client -->
+  <text x="68" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">REQUEST PATH</text>
+  <rect x="64" y="126" width="158" height="80" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="80" y="152" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">CLIENT</text>
+  <text x="80" y="174" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">100k requests</text>
+  <text x="80" y="194" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">zipf 1.2 · seed 42</text>
+
+  <!-- Router -->
+  <rect x="64" y="238" width="158" height="112" rx="8" fill="#191511" stroke="#3452A0" stroke-opacity="0.5" stroke-width="1.5" />
+  <text x="80" y="264" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">ROUTER</text>
+  <text x="80" y="288" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">consistent hash</text>
+  <text x="80" y="310" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">virtual nodes</text>
+  <text x="80" y="330" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">geo · least-loaded</text>
+  <line x1="143" y1="206" x2="143" y2="238" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.5" />
+  <path d="M222 294 C244 294, 240 152, 258 152" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5" />
+  <path d="M222 294 C244 294, 240 236, 258 236" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.5" />
+  <path d="M222 294 C244 294, 240 320, 258 320" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5" />
+
+  <!-- Edges -->
+  <text x="266" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">EDGE CACHES · LRU + TTL</text>
+  <rect x="258" y="126" width="280" height="68" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="274" y="152" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">edge · mumbai</text>
+  <text x="274" y="176" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">LRU · TTL · hits / misses</text>
+  <rect x="446" y="142" width="76" height="10" rx="5" fill="#2A241D" />
+  <rect x="446" y="142" width="58" height="10" rx="5" fill="#3452A0" />
+  <text x="446" y="170" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">warm cache</text>
+
+  <rect x="258" y="202" width="280" height="68" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="274" y="228" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">edge · delhi</text>
+  <text x="274" y="252" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">LRU · TTL · hits / misses</text>
+  <rect x="446" y="218" width="76" height="10" rx="5" fill="#2A241D" />
+  <rect x="446" y="218" width="49" height="10" rx="5" fill="#3452A0" />
+  <text x="446" y="246" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">steady</text>
+
+  <rect x="258" y="278" width="280" height="68" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="274" y="304" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">edge · new york</text>
+  <text x="274" y="328" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">LRU · TTL · hits / misses</text>
+  <rect x="446" y="294" width="76" height="10" rx="5" fill="#2A241D" />
+  <rect x="446" y="294" width="62" height="10" rx="5" fill="#3452A0" />
+  <text x="446" y="322" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">warm cache</text>
+
+  <!-- Origin -->
+  <line x1="398" y1="346" x2="398" y2="366" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="258" y="366" width="280" height="58" rx="8" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="274" y="390" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">ORIGIN</text>
+  <text x="274" y="410" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="12.5">on miss · fetch + store · purge on update</text>
+
+  <!-- Default run -->
+  <text x="566" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">DEFAULT RUN</text>
+  <rect x="558" y="126" width="178" height="298" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="574" y="154" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">EDGES</text>
+  <text x="718" y="154" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">3</text>
+  <text x="574" y="186" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">FILES</text>
+  <text x="718" y="186" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">1,000</text>
+  <text x="574" y="218" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">REQUESTS</text>
+  <text x="718" y="218" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">100,000</text>
+  <text x="574" y="250" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">ZIPF</text>
+  <text x="718" y="250" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">1.2</text>
+  <text x="574" y="282" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">SEED</text>
+  <text x="718" y="282" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="end">42</text>
+  <line x1="574" y1="300" x2="718" y2="300" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="574" y="324" fill="#C9BCA4" font-family="system-ui, sans-serif" font-size="11.5">fixed workload,</text>
+  <text x="574" y="344" fill="#C9BCA4" font-family="system-ui, sans-serif" font-size="11.5">comparable hit rates</text>
+  <text x="574" y="376" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">p50 · p95 · p99</text>
+  <text x="574" y="396" fill="#A69882" font-family="system-ui, sans-serif" font-size="10.5">latency reports</text>
+
+  <!-- Footer -->
+  <text x="68" y="426" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">$ simulate --routing consistent-hash --policy lru+ttl --seed 42</text>
+</svg>

@@ -7,7 +7,7 @@ export type Project = {
   title: string;
   desc: string;
   brief?: string;
-  image?: string;
+  image: string;
   featured?: boolean;
   tags: string[];
   href?: string;
@@ -198,6 +198,7 @@ export const PROJECTS: Project[] = [
     title: "Payment Idempotency Proxy",
     desc: "A FastAPI proxy between an application and a payment provider, so one Idempotency-Key produces exactly one charge even under concurrent retries. Redis holds the response cache and distributed locks; Postgres keeps the audit trail.",
     brief: "FastAPI proxy enforcing single-charge idempotency with Redis locks and a Postgres audit trail.",
+    image: "/projects/payment-idempotency.svg",
     tags: ["Python", "FastAPI", "Redis", "PostgreSQL", "Prometheus"],
     href: "https://github.com/Zyrexam/payment-idempotency-proxy",
     category: "Systems",
@@ -237,6 +238,7 @@ export const PROJECTS: Project[] = [
     title: "EdgeCraft CDN",
     desc: "EdgeCraft is a C++ CDN simulator with LRU and TTL caches, consistent-hashing and geographic routing, Zipfian workloads, cache invalidation, and hit and latency metrics across edge servers.",
     brief: "C++ CDN simulator comparing LRU/TTL eviction and consistent-hashing routing under Zipfian traffic.",
+    image: "/projects/edgecraft.svg",
     tags: ["C++", "LRU", "TTL", "Consistent hashing", "CDN"],
     href: "https://github.com/Zyrexam/EdgeCraft-CDN",
     category: "Systems",
@@ -274,6 +276,7 @@ export const PROJECTS: Project[] = [
     kicker: "Real-time app",
     title: "Summon",
     desc: "Private rooms for end-to-end encrypted chat, video calls, and an on-demand AI assistant.",
+    image: "/projects/summon.svg",
     tags: ["TypeScript", "WebRTC", "AES-GCM", "AI"],
     href: "https://github.com/Zyrexam/Summon",
     category: "Real-time",

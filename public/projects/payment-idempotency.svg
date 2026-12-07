@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Payment Idempotency Proxy request flow, Redis locks, and Postgres audit trail preview">
+  <rect width="800" height="500" fill="#1C1813" />
+  <defs>
+    <pattern id="dots-pay" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DCCDAF" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#dots-pay)" />
+
+  <!-- Outer frame -->
+  <rect x="44" y="38" width="712" height="424" rx="12" fill="#231E18" stroke="#DCCDAF" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Top bar -->
+  <rect x="44" y="38" width="712" height="42" rx="12" fill="#2A241D" />
+  <rect x="44" y="68" width="712" height="12" fill="#2A241D" />
+  <line x1="44" y1="80" x2="756" y2="80" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="68" y="63" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">payment-idempotency · one key, one charge</text>
+  <rect x="552" y="48" width="184" height="22" rx="5" fill="#B42318" fill-opacity="0.25" stroke="#FCA5A5" stroke-opacity="0.55" />
+  <text x="566" y="63" fill="#FECACA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">10 concurrent → 1 charge</text>
+
+  <!-- Client retries -->
+  <text x="78" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">CLIENT RETRIES</text>
+  <rect x="64" y="126" width="196" height="264" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="80" y="156" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">7f3a…c21  → 200</text>
+  <text x="80" y="186" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">7f3a…c21  → 200</text>
+  <rect x="76" y="196" width="172" height="30" rx="5" fill="#B42318" fill-opacity="0.16" stroke="#B42318" stroke-opacity="0.6" />
+  <text x="80" y="216" fill="#FECACA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">retry · same key · body</text>
+  <text x="80" y="256" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">9b18…e02  → 201</text>
+  <text x="80" y="286" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">9b18…e02  → 409</text>
+  <text x="80" y="316" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">new body on an old key</text>
+  <line x1="76" y1="334" x2="248" y2="334" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="80" y="358" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">One provider call</text>
+  <text x="80" y="376" fill="#A69882" font-family="system-ui, sans-serif" font-size="11.5">nine duplicates served</text>
+
+  <!-- Proxy steps -->
+  <text x="290" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">PROXY · FASTAPI</text>
+  <rect x="276" y="126" width="228" height="264" rx="8" fill="#191511" stroke="#B42318" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <circle cx="298" cy="152" r="9" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.3" />
+  <text x="295" y="156" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">1</text>
+  <text x="316" y="156" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="11.5">validate key + body hash</text>
+
+  <circle cx="298" cy="188" r="9" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.3" />
+  <text x="295" y="192" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">2</text>
+  <text x="316" y="192" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="11.5">Redis GET → cached? return</text>
+
+  <circle cx="298" cy="224" r="9" fill="#B42318" fill-opacity="0.3" stroke="#FCA5A5" />
+  <text x="295" y="228" fill="#FECACA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">3</text>
+  <text x="316" y="224" fill="#FECACA" font-family="system-ui, sans-serif" font-size="11.5">SET NX lock · PROCESSING row</text>
+
+  <circle cx="298" cy="260" r="9" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.3" />
+  <text x="295" y="264" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">4</text>
+  <text x="316" y="260" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="11.5">provider charge · exactly once</text>
+
+  <circle cx="298" cy="296" r="9" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.3" />
+  <text x="295" y="300" fill="#C9BCA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">5</text>
+  <text x="316" y="296" fill="#EFE5D1" font-family="system-ui, sans-serif" font-size="11.5">cache result · mark COMPLETED</text>
+
+  <line x1="292" y1="166" x2="292" y2="178" stroke="#DCCDAF" stroke-opacity="0.25" />
+  <line x1="292" y1="202" x2="292" y2="214" stroke="#DCCDAF" stroke-opacity="0.25" />
+  <line x1="292" y1="238" x2="292" y2="250" stroke="#DCCDAF" stroke-opacity="0.25" />
+  <line x1="292" y1="274" x2="292" y2="286" stroke="#DCCDAF" stroke-opacity="0.25" />
+
+  <rect x="288" y="326" width="204" height="48" rx="6" fill="#2A241D" stroke="#DCCDAF" stroke-opacity="0.12" />
+  <text x="300" y="345" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">BODY HASH</text>
+  <text x="300" y="363" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">same key + new body → 409</text>
+
+  <!-- Redis -->
+  <text x="534" y="112" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">REDIS</text>
+  <rect x="520" y="126" width="216" height="120" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="536" y="154" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">response cache · 24h TTL</text>
+  <text x="536" y="180" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">SET NX lock · per key</text>
+  <text x="536" y="206" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Lua release · owner check</text>
+  <text x="536" y="232" fill="#A69882" font-family="system-ui, sans-serif" font-size="11">fast path, not the record</text>
+
+  <!-- Postgres -->
+  <text x="534" y="270" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">POSTGRES</text>
+  <rect x="520" y="284" width="216" height="106" rx="8" fill="#191511" stroke="#DCCDAF" stroke-opacity="0.14" />
+  <text x="536" y="312" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">PROCESSING → COMPLETED</text>
+  <text x="536" y="338" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">body SHA-256 per key</text>
+  <text x="536" y="364" fill="#EFE5D1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">audit trail outlives cache</text>
+
+  <!-- Footer -->
+  <text x="68" y="426" fill="#A69882" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">$ pytest · 10 concurrent retries → 1 provider charge, 9 × 409</text>
+</svg>
