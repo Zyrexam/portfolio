@@ -1,4 +1,4 @@
-export type ProjectCategory = "Systems" | "AI" | "Real-time";
+type ProjectCategory = "Systems" | "AI" | "Real-time";
 
 export type Project = {
   year: string;
@@ -11,7 +11,6 @@ export type Project = {
   featured?: boolean;
   tags: string[];
   href?: string;
-  live?: string;
   result?: string;
   category: ProjectCategory;
   accent: string;

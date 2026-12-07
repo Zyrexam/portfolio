@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { FEDMEET_PAPER } from "@/lib/links";
 
-export type ExperienceEntryData = {
+type ExperienceEntryData = {
   org: string;
   role: string;
   meta?: string;
@@ -51,7 +51,7 @@ const EDUCATION: ExperienceEntryData = {
   ],
 };
 
-export const TIMELINE = [NLP_TO_SOLIDITY, FEDMEET, EDUCATION];
+const TIMELINE = [NLP_TO_SOLIDITY, FEDMEET, EDUCATION];
 export const FEATURED_EXPERIENCE = FEDMEET;
 
 export function ExperienceEntry({

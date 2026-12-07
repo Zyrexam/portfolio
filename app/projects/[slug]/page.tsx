@@ -56,16 +56,6 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             Source ↗
           </a>
         ) : null}
-        {project.live ? (
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-link"
-          >
-            Live ↗
-          </a>
-        ) : null}
       </div>
 
       {project.image ? (

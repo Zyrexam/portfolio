@@ -3,7 +3,7 @@ import Autowired from "@/content/essays/autowired.mdx";
 import PaymentIdempotency from "@/content/essays/payment-idempotency.mdx";
 import TwitterBot from "@/content/essays/serverless-twitter-bot.mdx";
 
-export type Essay = {
+type Essay = {
   slug: string;
   title: string;
   date: string;
