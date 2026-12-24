@@ -1,33 +1,39 @@
 import { GITHUB, LEETCODE, LINKEDIN, MEDIUM, TWITTER } from "@/lib/links";
 
+const ELSEWHERE = [
+  { label: "GitHub", href: GITHUB },
+  { label: "LinkedIn", href: LINKEDIN },
+  { label: "X", href: TWITTER },
+  { label: "Medium", href: MEDIUM },
+  { label: "LeetCode", href: LEETCODE },
+];
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
-        <p className="meta">Sikar, India · 2026</p>
-        <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5 gap-y-1 text-[0.9rem]">
-          <a href={GITHUB} target="_blank" rel="noreferrer noopener" className="text-link">
-            GitHub
+      <div className="site-footer-inner">
+        <div className="footer-left">
+          <p>© 2026 Mohit Kumar</p>
+        </div>
+
+        <div className="footer-right">
+          <nav aria-label="Elsewhere" className="footer-links">
+            {ELSEWHERE.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <a href="#top" className="footer-top-link">
+            Back to top ↑
           </a>
-          <a href={LINKEDIN} target="_blank" rel="noreferrer noopener" className="text-link">
-            LinkedIn
-          </a>
-          <a href={TWITTER} target="_blank" rel="noreferrer noopener" className="text-link">
-            X
-          </a>
-          <a href={LEETCODE} target="_blank" rel="noreferrer noopener" className="text-link">
-            LeetCode
-          </a>
-          <a href={MEDIUM} target="_blank" rel="noreferrer noopener" className="text-link">
-            Medium
-          </a>
-        </nav>
+        </div>
       </div>
-      <p className="meta mt-3">
-        <a href="#main" className="hover:text-foreground">
-          Back to top ↑
-        </a>
-      </p>
     </footer>
   );
 }

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { ProjectsBrowser } from "@/components/projects-browser";
-import { PROJECTS } from "@/lib/projects";
+import { PROJECTS, projectCardData } from "@/lib/projects";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
     "Backend systems, AI infrastructure, and real-time products, with the architecture and decisions behind each one.",
-  alternates: { canonical: "/projects" },
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
@@ -17,7 +18,8 @@ export default function ProjectsPage() {
         title="Projects"
         description="Selected systems work with architecture notes, plus smaller engineering builds."
       />
-      <ProjectsBrowser projects={PROJECTS} />
+      <h2 className="sr-only">All projects</h2>
+      <ProjectsBrowser projects={PROJECTS.map(projectCardData)} />
     </>
   );
 }

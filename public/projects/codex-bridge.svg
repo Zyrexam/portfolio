@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Codex-Bridge loopback proxy connecting Codex CLI to multiple OpenAI-compatible model providers through 127.0.0.1">
+  <defs>
+    <pattern id="grid-codex-bridge" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow-a-codex-bridge" cx="0.12" cy="0" r="0.9">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.17"/>
+      <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-b-codex-bridge" cx="0.94" cy="1" r="0.7">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#0a0a0a"/>
+  <rect width="800" height="500" fill="url(#grid-codex-bridge)"/>
+  <rect width="800" height="500" fill="url(#glow-a-codex-bridge)"/>
+  <rect width="800" height="500" fill="url(#glow-b-codex-bridge)"/>
+
+  <rect x="56" y="36" width="42" height="42" rx="11" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <rect x="71" y="51" width="12" height="12" rx="3.5" fill="#38bdf8"/>
+  <text x="112" y="59" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="650" fill="#fafafa" letter-spacing="-0.2">Codex-Bridge</text>
+  <text x="112" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#8b938f" letter-spacing="1.4">LOCAL MODEL PROXY</text>
+  <rect x="581" y="42" width="163" height="28" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="662.5" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#b9c0bc" text-anchor="middle" letter-spacing="0.6">OPENAI-COMPATIBLE</text>
+
+  <rect x="56" y="168" width="196" height="164" rx="16" fill="#0d100f" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="76" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#8b938f" letter-spacing="1.1">CODEX CLI</text>
+  <text x="76" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#fafafa">› codex</text>
+  <text x="76" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#38bdf8">POST /v1/chat</text>
+  <text x="76" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#8b938f">streaming</text>
+  <rect x="141" y="277" width="7" height="14" rx="1.5" fill="#38bdf8" fill-opacity="0.7"/>
+
+  <line x1="252" y1="250" x2="288" y2="250" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M284 244l6 6-6 6" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="304" y="194" width="176" height="112" rx="20" fill="#38bdf8" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="322" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#38bdf8" letter-spacing="1.1">LOCAL HUB</text>
+  <text x="322" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="500" fill="#fafafa">127.0.0.1</text>
+  <text x="322" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8b938f">port 8787</text>
+
+  <line x1="480" y1="250" x2="536" y2="250" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M530 244l6 6-6 6" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="548" y="122" width="196" height="80" rx="14" fill="#0d100f" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="566" y="155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#fafafa">Provider A</text>
+  <text x="566" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8b938f">remote · streaming</text>
+  <circle cx="726" cy="144" r="4.5" fill="#34d399" fill-opacity="1"/>
+  <rect x="548" y="214" width="196" height="80" rx="14" fill="#0d100f" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="566" y="247" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#fafafa">Provider B</text>
+  <text x="566" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8b938f">fallback route</text>
+  <circle cx="726" cy="236" r="4.5" fill="#fbbf24" fill-opacity="1"/>
+  <rect x="548" y="306" width="196" height="80" rx="14" fill="#0d100f" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="566" y="339" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#fafafa">Local model</text>
+  <text x="566" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#8b938f">offline ready</text>
+  <circle cx="726" cy="328" r="4.5" fill="#38bdf8" fill-opacity="1"/>
+  <rect x="548" y="400" width="196" height="36" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="646" y="423" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b9c0bc" text-anchor="middle">one API · any model</text>
+
+</svg>

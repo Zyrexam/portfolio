@@ -1,11 +1,10 @@
-type ProjectCategory = "Systems" | "AI" | "Real-time";
+export type ProjectCategory = "Systems" | "AI" | "Real-time";
 
 export type Project = {
   year: string;
   role: string;
   kicker: string;
   title: string;
-  desc: string;
   brief?: string;
   image: string;
   featured?: boolean;
@@ -13,7 +12,6 @@ export type Project = {
   href?: string;
   result?: string;
   category: ProjectCategory;
-  accent: string;
   detail: {
     tagline: string;
     problem: string;
@@ -30,20 +28,43 @@ export function projectSlug(project: Project) {
     .replace(/^-|-$/g, "");
 }
 
+/** The subset of a project the card UI needs, so the client bundle stays small. */
+export type ProjectCardData = {
+  slug: string;
+  title: string;
+  role: string;
+  category: ProjectCategory;
+  kicker: string;
+  summary: string;
+  image: string;
+  tags: string[];
+  href?: string;
+};
+
+export function projectCardData(project: Project): ProjectCardData {
+  return {
+    slug: projectSlug(project),
+    title: project.title,
+    role: project.role,
+    category: project.category,
+    kicker: project.kicker,
+    summary: project.brief ?? project.detail.tagline,
+    image: project.image,
+    tags: project.tags,
+    href: project.href,
+  };
+}
+
 export const PROJECTS: Project[] = [
   {
     year: "2026",
     role: "Personal project",
     kicker: "Agentic workspace",
-    title: "Caper",
-    desc: "Caper is a local, single-user agentic chat workspace built in Rust. It supports branching conversations, multiple agents, projects, sandboxes, and automations, with streaming responses and tool activity from OpenAI-compatible providers or a local OpenCode CLI.",
-    image: "/projects/caper.svg",
+    title: "Caper",    image: "/projects/caper.svg",
     featured: true,
     tags: ["Rust", "WebAssembly", "SQLite", "AI agents"],
     href: "https://github.com/Zyrexam/Caper",
-    category: "AI",
-    accent: "#7A4BD6",
-    detail: {
+    category: "AI",    detail: {
       tagline:
         "A local agent workspace for branching conversations, multiple agents, projects, and sandboxes.",
       problem:
@@ -73,15 +94,11 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Personal project",
     kicker: "Exchange engine",
-    title: "Bourse",
-    desc: "Bourse is a self-contained exchange in Go. A signed REST gateway sends orders to a matching engine over gRPC; a write-ahead journal feeds Kafka, a double-entry ledger books trades in Postgres, and market data streams over WebSocket.",
-    image: "/projects/bourse.svg",
+    title: "Bourse",    image: "/projects/bourse.svg",
     featured: true,
     tags: ["Go", "gRPC", "Kafka", "PostgreSQL", "WebSocket"],
     href: "https://github.com/Zyrexam/Bourse",
-    category: "Systems",
-    accent: "#B45309",
-    detail: {
+    category: "Systems",    detail: {
       tagline:
         "A self-contained exchange with a journaled matching engine, a Kafka event stream, a double-entry ledger, and live market data.",
       problem:
@@ -113,15 +130,11 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Personal project",
     kicker: "Video pipeline",
-    title: "VideoScale",
-    desc: "VideoScale turns a large video upload into a trackable background job. Spring Boot stores the original, Kafka hands the job to a worker, and FFmpeg creates multiple renditions while the client follows progress by job ID.",
-    image: "/projects/videoscale.svg",
+    title: "VideoScale",    image: "/projects/videoscale.svg",
     featured: true,
     tags: ["Java", "Spring Boot", "Kafka", "FFmpeg", "MinIO", "PostgreSQL"],
     href: "https://github.com/Zyrexam/VideoScale",
-    category: "Systems",
-    accent: "#0F766E",
-    detail: {
+    category: "Systems",    detail: {
       tagline:
         "A background video pipeline: upload, queue, transcode, and follow the job by ID.",
       problem:
@@ -154,15 +167,11 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Personal project",
     kicker: "Durable workflows",
-    title: "Workflow-Engine",
-    desc: "Workflow-Engine runs multi-step Go workflows in a defined order and saves each step to SQLite as it progresses. When a step fails, it retries with exponential backoff; if the process stops, resume continues from the first unfinished step without repeating completed work.",
-    image: "/projects/workflow-engine.svg",
+    title: "Workflow-Engine",    image: "/projects/workflow-engine.svg",
     featured: true,
     tags: ["Go", "SQLite", "Retries", "Crash recovery"],
     href: "https://github.com/Zyrexam/Workflow-Engine",
-    category: "Systems",
-    accent: "#3452A0",
-    detail: {
+    category: "Systems",    detail: {
       tagline:
         "A single-process durable workflow engine that resumes unfinished runs from SQLite.",
       problem:
@@ -194,15 +203,11 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Personal project",
     kicker: "Payments",
-    title: "Payment Idempotency Proxy",
-    desc: "A FastAPI proxy between an application and a payment provider, so one Idempotency-Key produces exactly one charge even under concurrent retries. Redis holds the response cache and distributed locks; Postgres keeps the audit trail.",
-    brief: "FastAPI proxy enforcing single-charge idempotency with Redis locks and a Postgres audit trail.",
+    title: "Payment Idempotency Proxy",    brief: "FastAPI proxy enforcing single-charge idempotency with Redis locks and a Postgres audit trail.",
     image: "/projects/payment-idempotency.svg",
     tags: ["Python", "FastAPI", "Redis", "PostgreSQL", "Prometheus"],
     href: "https://github.com/Zyrexam/payment-idempotency-proxy",
-    category: "Systems",
-    accent: "#B42318",
-    result:
+    category: "Systems",    result:
       "The test suite fires 10 concurrent requests with one Idempotency-Key and asserts exactly one transaction.",
     detail: {
       tagline: "A FastAPI proxy that turns one Idempotency-Key into one charge.",
@@ -234,15 +239,11 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Personal project",
     kicker: "CDN simulator",
-    title: "EdgeCraft CDN",
-    desc: "EdgeCraft is a C++ CDN simulator with LRU and TTL caches, consistent-hashing and geographic routing, Zipfian workloads, cache invalidation, and hit and latency metrics across edge servers.",
-    brief: "C++ CDN simulator comparing LRU/TTL eviction and consistent-hashing routing under Zipfian traffic.",
+    title: "EdgeCraft CDN",    brief: "C++ CDN simulator comparing LRU/TTL eviction and consistent-hashing routing under Zipfian traffic.",
     image: "/projects/edgecraft.svg",
     tags: ["C++", "LRU", "TTL", "Consistent hashing", "CDN"],
     href: "https://github.com/Zyrexam/EdgeCraft-CDN",
-    category: "Systems",
-    accent: "#4B5EA8",
-    detail: {
+    category: "Systems",    detail: {
       tagline:
         "A C++ CDN simulator for comparing routing, eviction, and cache behavior under Zipfian traffic.",
       problem:
@@ -273,14 +274,10 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Personal project",
     kicker: "Real-time app",
-    title: "Summon",
-    desc: "Private rooms for end-to-end encrypted chat, video calls, and an on-demand AI assistant.",
-    image: "/projects/summon.svg",
+    title: "Summon",    image: "/projects/summon.svg",
     tags: ["TypeScript", "WebRTC", "AES-GCM", "AI"],
     href: "https://github.com/Zyrexam/Summon",
-    category: "Real-time",
-    accent: "#A23D7D",
-    detail: {
+    category: "Real-time",    detail: {
       tagline:
         "Private rooms with end-to-end encrypted chat, mesh video, and an on-demand AI assistant.",
       problem:
@@ -306,6 +303,104 @@ export const PROJECTS: Project[] = [
         "One device per member; a new login evicts the old one.",
         "One shared room key, no forward secrecy, and leaving a room does not revoke the key.",
         "@ai is capped at 5 calls per member per minute and 60 per day, with questions under 500 characters.",
+      ],
+    },
+  },
+  {
+    year: "2026",
+    role: "Personal project",
+    kicker: "Retrieval + agents",
+    title: "Fault-Tolerant RAG Engine",    brief: "Kafka ingestion, hybrid retrieval, and checkpointed agents that resume after a crash.",
+    image: "/projects/rag-engine.svg",
+    tags: ["Python", "FastAPI", "Kafka", "PostgreSQL", "MinIO", "Docker"],
+    href: "https://github.com/Zyrexam/fault-tolerant-rag-engine",
+    category: "AI",    result:
+      "On the project's evaluation corpus, hybrid retrieval plus rerank moved Recall@5 from 93.8% (vector only) to 100% and MRR from 0.803 to 0.840 (benchmarks/results/eval_retrieval_20261211_034354.json). A worker killed mid-batch replayed 3/3 runs to 234/234 chunks with 0 duplicate indexes.",
+    detail: {
+      tagline:
+        "Crash-safe ingestion, hybrid retrieval, and agent runs that resume from the failed step.",
+      problem:
+        "Documents arrive as uploads, get chunked and embedded in a worker, and answers must cite what they used. A crash mid-batch must not leave half a document indexed or index the same chunk twice, and re-uploading identical content must not pay for embeddings again.",
+      architecture: [
+        "The FastAPI ingestion API hashes each upload: a completed SHA-256 match returns 200 DEDUPLICATED without writing to MinIO or emitting a Kafka event, and a pending one returns 202.",
+        "Raw blobs go to MinIO and jobs go to rag.ingest.jobs with manual offset commits, so a crash replays work instead of losing it.",
+        "The worker chunks at 512 tokens with 64 overlap, batches ONNX embeddings, and writes chunks in one Postgres transaction with ON CONFLICT (document_id, chunk_index) DO UPDATE.",
+        "Chunks land in PostgreSQL 16 with pgvector HNSW for dense search and a GIN tsvector index for lexical search.",
+        "Retrieval fuses top-20 dense and top-20 BM25 lists with Reciprocal Rank Fusion, then reranks with a cross-encoder to top-5.",
+        "A four-step agent (decompose, retrieve, verify, synthesize) persists each step's JSON output in Postgres; POST /v1/agent/{run_id}/resume replays completed steps at zero LLM cost.",
+        "Malformed documents retry three times with exponential backoff, then move to rag.ingest.dlq with the stack trace so one bad file cannot stall a partition.",
+      ],
+      decisions: [
+        "Deduplicate at the edge with a content hash: identical uploads cost no embedding and no storage.",
+        "The Kafka offset is committed only after the database transaction succeeds. Delivery is at-least-once, and the unique chunk key makes the write idempotent.",
+        "Hybrid retrieval exists because vectors miss exact SKUs, error codes, and policy IDs. The benchmark showed rerank, not fusion, was the recall lever.",
+        "Agent state lives in Postgres as step checkpoints, so resume replays saved outputs instead of re-running the model.",
+      ],
+      limits: [
+        "Answer metrics are lexical heuristics on one small corpus, not human judgment; a manual audit found 5 of 51 answered questions and 5 of 10 tricky ones wrong.",
+        "Thresholds were calibrated on 267 chunks and do not generalize by proof.",
+        "CI skips the Ollama-dependent tests, and the Kafka producer stop path has no live test.",
+      ],
+    },
+  },
+  {
+    year: "2026",
+    role: "Personal project",
+    kicker: "Model bridge",
+    title: "Codex-Bridge",    brief: "External models in Codex's picker through a loopback proxy.",
+    image: "/projects/codex-bridge.svg",
+    tags: ["TypeScript", "OpenAI-compatible", "Local proxy"],
+    href: "https://github.com/Zyrexam/Codex-Bridge",
+    category: "AI",    detail: {
+      tagline:
+        "External models in Codex's picker, through a loopback proxy with a local token.",
+      problem:
+        "Codex CLI only talks to its own provider set. Using another OpenAI-compatible model should not mean editing Codex's config by hand or exposing provider keys to the network.",
+      architecture: [
+        "A local proxy listens on 127.0.0.1, registers itself as a Codex model provider, and writes a managed block plus a model catalog into CODEX_HOME.",
+        "Each configured model maps an alias to an upstream ID, base URL, API type (chat or responses), context window, vision flag, and reasoning efforts.",
+        "The proxy translates between Codex's Responses-style traffic and the provider's API, buffering and validating tool arguments before Codex runs them.",
+        "A desktop app and a CLI (init, sync, ui, start, stop, status) manage providers, keys, and sync; unsync restores the previous provider settings.",
+      ],
+      decisions: [
+        "Loopback only, with a 32-byte local token on every request and cross-origin browser requests rejected.",
+        "Provider keys are stored owner-only and never returned to the interface; logs keep model, status, and timing, not prompts or keys.",
+        "Sync edits a managed block instead of replacing config.toml, so unrelated Codex settings survive.",
+      ],
+      limits: [
+        "It is a Codex-focused adapter, not a complete Responses API implementation: hosted web search, file IDs, audio, video, computer use, and background jobs are not emulated for Chat Completions.",
+        "Encrypted OpenAI reasoning cannot be converted to another provider's format.",
+        "A configured context window does not raise the destination model's real limit.",
+      ],
+    },
+  },
+  {
+    year: "2026",
+    role: "Personal project",
+    kicker: "Rate limiting",
+    title: "Token-Bucket Rate Limiter",    brief: "Atomic token buckets in Redis with per-client and per-endpoint tiers.",
+    image: "/projects/rate-limiter.svg",
+    tags: ["Java", "Spring Boot", "Redis", "Docker"],
+    href: "https://github.com/Zyrexam/Token-Bucket-Rate-Limiter",
+    category: "Systems",    detail: {
+      tagline: "Per-client, per-endpoint token buckets enforced atomically in Redis.",
+      problem:
+        "A rate limit that is checked and then updated in two round trips can be exceeded by parallel requests. The service has to decide and decrement in one atomic step, and it still has to answer when Redis is down.",
+      architecture: [
+        "POST /v1/check takes a client ID and endpoint, and returns allowed, remaining, limit, and retryAfterSeconds.",
+        "Limits resolve endpoint first, then client tier, then the global default; the free and premium tiers set different capacities and refill rates per endpoint.",
+        "One Lua script runs in Redis: read tokens and last refill time, refill from elapsed time, consume one token, write both values back.",
+        "Responses carry X-RateLimit-Limit, X-RateLimit-Remaining, and Retry-After on 429; 200 means allowed, 429 rate limited, 400 validation error.",
+      ],
+      decisions: [
+        "The Lua script keeps decision and decrement atomic, with no lock and no race under parallel load.",
+        "Fail-open is configurable: if Redis is unavailable the service can allow the request instead of taking the API down.",
+        "Redis holds the counters because a bucket is short-lived state that must be shared across service instances.",
+      ],
+      limits: [
+        "The 31 unit tests run without a live Redis; the end-to-end script needs Docker Compose up.",
+        "Tier limits live in application.properties, so changing one is a config change and restart.",
+        "Fail-open trades correctness for availability while Redis is down.",
       ],
     },
   },

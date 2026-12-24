@@ -8,11 +8,16 @@ const hits = new Map<string, number[]>();
 
 // shortcut: the rate limit resets per serverless instance; move it to a shared store if the form is abused.
 function isRateLimited(ip: string) {
+  const now = Date.now();
+
   if (hits.size > 1000) {
-    hits.clear();
+    for (const [key, times] of hits) {
+      const recent = times.filter((time) => now - time < WINDOW_MS);
+      if (recent.length === 0) hits.delete(key);
+      else hits.set(key, recent);
+    }
   }
 
-  const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((time) => now - time < WINDOW_MS);
 
   if (recent.length >= MAX_REQUESTS) {
@@ -39,7 +44,11 @@ export async function POST(request: Request) {
   let body: Record<string, unknown>;
 
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    const parsed: unknown = await request.json();
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    }
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
@@ -69,7 +78,9 @@ export async function POST(request: Request) {
   }
 
   const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ||
+    "unknown";
 
   if (isRateLimited(ip)) {
     return NextResponse.json(

@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ESSAYS } from "@/lib/essays";
+import { pageMetadata } from "@/lib/metadata";
 
 type Params = { slug: string };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return ESSAYS.map((essay) => ({ slug: essay.slug }));
@@ -21,15 +24,20 @@ export async function generateMetadata({
     return { title: "Essay not found" };
   }
 
-  return {
+  const base = pageMetadata({
     title: essay.title,
     description: essay.summary,
-    alternates: { canonical: `/articles/${slug}` },
+    path: `/articles/${slug}`,
+  });
+
+  return {
+    ...base,
     openGraph: {
       type: "article",
       title: essay.title,
       description: essay.summary,
       publishedTime: essay.dateISO,
+      url: `/articles/${slug}`,
     },
   };
 }
@@ -45,12 +53,12 @@ export default async function EssayPage({ params }: { params: Promise<Params> })
   const { Body } = essay;
 
   return (
-    <article>
+    <article className="measure">
       <header className="page-header">
-        <p className="meta">
+        <p className="section-label">
           Essay · <time dateTime={essay.dateISO}>{essay.date}</time>
         </p>
-        <h1>{essay.title}</h1>
+        <h1 className="mt-2">{essay.title}</h1>
         <p>{essay.summary}</p>
       </header>
 

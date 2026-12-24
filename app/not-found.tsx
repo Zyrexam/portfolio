@@ -7,19 +7,23 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section>
-      <h1 className="text-[clamp(1.35rem,5.4vw,2.05rem)]">404</h1>
-      <p className="mt-4">This page doesn&apos;t exist.</p>
-      <p className="mt-4">
-        <Link href="/" className="text-link">
-          Go home
-        </Link>{" "}
-        or{" "}
-        <Link href="/projects" className="text-link">
-          see the projects
-        </Link>
-        .
+    <section className="not-found">
+      <p className="section-label">Page not found</p>
+      <p className="not-found-code" aria-hidden="true">
+        404
       </p>
+      <h1 className="not-found-lead">This page doesn&apos;t exist.</h1>
+      <p className="mt-2 text-muted-foreground">
+        The address may be old, or the page may have moved.
+      </p>
+      <div className="not-found-links">
+        <Link href="/" className="btn">
+          Go home
+        </Link>
+        <Link href="/projects" className="btn btn-quiet">
+          See projects
+        </Link>
+      </div>
     </section>
   );
 }

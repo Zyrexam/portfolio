@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Token-bucket rate limiter: token bucket refilling, atomic Redis Lua check, and request verdicts including a 429">
+  <defs>
+    <pattern id="grid-rate-limiter" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow-a-rate-limiter" cx="0.12" cy="0" r="0.9">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.17"/>
+      <stop offset="0.5" stop-color="#fbbf24" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-b-rate-limiter" cx="0.94" cy="1" r="0.7">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#0a0a0a"/>
+  <rect width="800" height="500" fill="url(#grid-rate-limiter)"/>
+  <rect width="800" height="500" fill="url(#glow-a-rate-limiter)"/>
+  <rect width="800" height="500" fill="url(#glow-b-rate-limiter)"/>
+
+  <rect x="56" y="36" width="42" height="42" rx="11" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+  <rect x="71" y="51" width="12" height="12" rx="3.5" fill="#fbbf24"/>
+  <text x="112" y="59" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="650" fill="#fafafa" letter-spacing="-0.2">Rate Limiter</text>
+  <text x="112" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#8b938f" letter-spacing="1.4">TOKEN BUCKET · ATOMIC LUA</text>
+  <rect x="566" y="42" width="178" height="28" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="655" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#b9c0bc" text-anchor="middle" letter-spacing="0.6">SPRING BOOT · REDIS</text>
+
+  <text x="204" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#8b938f" text-anchor="middle" letter-spacing="1.2">TOKEN BUCKET</text>
+  <line x1="204" y1="130" x2="204" y2="178" stroke="#fbbf24" stroke-opacity="0.2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 6"/>
+  <circle cx="204" cy="140" r="5" fill="#fbbf24" fill-opacity="0.9"/>
+  <circle cx="204" cy="164" r="4" fill="#fbbf24" fill-opacity="0.55"/>
+  <path d="M150 198 L174 348 Q176 364 192 364 H216 Q232 364 234 348 L258 198 Z" fill="#0d100f" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"/>
+  <circle cx="180" cy="232" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="204" cy="232" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="228" cy="232" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="174" cy="264" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="196" cy="264" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="218" cy="264" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="240" cy="264" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="180" cy="298" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="202" cy="298" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="224" cy="298" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="190" cy="332" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="212" cy="332" r="7.5" fill="#fbbf24" fill-opacity="0.92"/>
+  <circle cx="168" cy="258" r="7.5" fill="none" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <circle cx="232" cy="296" r="7.5" fill="none" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <circle cx="206" cy="330" r="7.5" fill="none" fill-opacity="1" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <ellipse cx="204" cy="198" rx="54" ry="13" fill="#131917" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
+  <text x="204" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#8b938f" text-anchor="middle">refill 4/s · burst 20</text>
+
+  <rect x="344" y="120" width="400" height="94" rx="16" fill="#0d100f" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="366" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#8b938f" letter-spacing="1.2">REDIS · ATOMIC LUA</text>
+  <text x="366" y="190" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#fafafa">atomic check &amp; decrement</text>
+
+  <rect x="344" y="232" width="400" height="44" rx="12" fill="#0d100f" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="368" cy="254" r="4.5" fill="#34d399" fill-opacity="1"/>
+  <text x="382" y="259" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#fafafa">req 4821</text>
+  <text x="724" y="259" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#34d399" text-anchor="end">allowed</text>
+  <rect x="344" y="284" width="400" height="44" rx="12" fill="#0d100f" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="368" cy="306" r="4.5" fill="#34d399" fill-opacity="1"/>
+  <text x="382" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#fafafa">req 4822</text>
+  <text x="724" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#34d399" text-anchor="end">allowed</text>
+  <rect x="344" y="336" width="400" height="44" rx="12" fill="#0d100f" fill-opacity="0.5" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="368" cy="358" r="4.5" fill="#34d399" fill-opacity="1"/>
+  <text x="382" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#fafafa">req 4823</text>
+  <text x="724" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#34d399" text-anchor="end">allowed</text>
+  <rect x="344" y="388" width="400" height="44" rx="12" fill="#fbbf24" fill-opacity="0.06" stroke="#fbbf24" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="368" cy="410" r="4.5" fill="#fbbf24" fill-opacity="1"/>
+  <text x="382" y="415" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#fafafa">req 4824</text>
+  <text x="724" y="415" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#fbbf24" text-anchor="end">429 · retry 250ms</text>
+
+</svg>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { ArrowRightIcon } from "@/components/icons";
 
 type Status =
   | { kind: "idle" }
@@ -11,7 +12,7 @@ type Status =
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
@@ -23,6 +24,7 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
+        signal: AbortSignal.timeout(10_000),
       });
       const result = (await response.json().catch(() => ({}))) as { error?: string };
 
@@ -33,9 +35,14 @@ export function ContactForm() {
       form.reset();
       setStatus({ kind: "ok", message: "Message sent. I'll reply by email." });
     } catch (error) {
+      const timedOut = error instanceof DOMException && error.name === "TimeoutError";
       setStatus({
         kind: "error",
-        message: error instanceof Error ? error.message : "The message could not be sent.",
+        message: timedOut
+          ? "The request timed out. Try again, or reach me on LinkedIn."
+          : error instanceof Error
+            ? error.message
+            : "The message could not be sent.",
       });
     }
   }
@@ -49,6 +56,7 @@ export function ContactForm() {
           name="name"
           type="text"
           autoComplete="name"
+          placeholder="Your name"
           required
           maxLength={100}
         />
@@ -61,6 +69,7 @@ export function ContactForm() {
           name="email"
           type="email"
           autoComplete="email"
+          placeholder="you@company.com"
           required
           maxLength={200}
         />
@@ -71,22 +80,24 @@ export function ContactForm() {
         <textarea
           id="contact-message"
           name="message"
+          placeholder="A few lines about the role, team, or problem."
           required
           minLength={10}
           maxLength={5000}
         />
       </div>
 
-      <div className="honeypot" aria-hidden="true">
+      <div className="honeypot">
         <label htmlFor="contact-company">Company</label>
         <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <button type="submit" disabled={status.kind === "sending"}>
-        {status.kind === "sending" ? "Sending…" : "Send message"}
+        {status.kind === "sending" ? "Sending…" : "Send Message"}
+        <ArrowRightIcon className="size-4" />
       </button>
 
-      <p role="status" aria-live="polite" className="meta">
+      <p role={status.kind === "error" ? "alert" : "status"} className="meta">
         {status.kind === "ok" || status.kind === "error" ? status.message : ""}
       </p>
     </form>

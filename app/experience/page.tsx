@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { Experience } from "@/components/experience";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experience",
   description:
     "Research and engineering work across distributed systems, federated learning, and Solidity tooling.",
-  alternates: { canonical: "/experience" },
-};
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   return (

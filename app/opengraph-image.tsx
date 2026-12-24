@@ -14,19 +14,62 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#dccdaf",
-          color: "#26211a",
+          backgroundColor: "#0a0a0a",
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.051) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.051) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+          color: "#fafafa",
           padding: "80px",
-          borderTop: "8px solid #d83601",
         }}
       >
-        <div style={{ fontSize: 22, color: "#5c5345" }}>mohitkumar-six.vercel.app</div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            fontSize: 22,
+            color: "#a1a1a1",
+            fontFamily: "monospace",
+          }}
+        >
+          <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <span
+              style={{
+                width: 12,
+                height: 12,
+                borderRadius: 9999,
+                backgroundColor: "#34d399",
+                display: "flex",
+              }}
+            />
+            mohitkumar-six.vercel.app
+          </span>
+          <span>IIT JODHPUR &apos;26</span>
+        </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+            padding: "40px",
+            borderRadius: 18,
+            border: "1px solid rgba(255,255,255,0.2)",
+            backgroundColor: "rgba(0,0,0,0.3)",
+            boxShadow: "0 0 0 1px rgba(255,255,255,0.1)",
+          }}
+        >
+          <div
+            style={{
+              fontSize: 96,
+              fontWeight: 700,
+              letterSpacing: "-0.04em",
+              lineHeight: 1,
+            }}
+          >
             Mohit Kumar
           </div>
-          <div style={{ fontSize: 32, color: "#5c5345" }}>
+          <div style={{ fontSize: 32, color: "#a1a1a1" }}>
             Backend and distributed systems engineer
           </div>
         </div>
@@ -35,15 +78,18 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             gap: 32,
-            borderTop: "1px solid rgba(38,33,26,0.25)",
+            borderTop: "1px solid rgba(255,255,255,0.1)",
             paddingTop: 20,
             fontSize: 20,
-            color: "#5c5345",
+            color: "#a1a1a1",
+            fontFamily: "monospace",
           }}
         >
-          <span>Distributed systems</span>
-          <span>Agentic AI</span>
-          <span>Applied AI</span>
+          <span style={{ color: "#6ee7b7" }}>IDEMPOTENT</span>
+          <span>·</span>
+          <span style={{ color: "#6ee7b7" }}>ORDERED</span>
+          <span>·</span>
+          <span style={{ color: "#6ee7b7" }}>RESUMABLE</span>
         </div>
       </div>
     ),

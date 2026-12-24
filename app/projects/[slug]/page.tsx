@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/page-header";
 import { ProjectPreview } from "@/components/project-preview";
+import { TechChip } from "@/components/tech-chip";
 import { PROJECTS, projectSlug } from "@/lib/projects";
+import { pageMetadata } from "@/lib/metadata";
 
 type Params = { slug: string };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: projectSlug(project) }));
@@ -23,11 +26,11 @@ export async function generateMetadata({
     return { title: "Project not found" };
   }
 
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.detail.tagline,
-    alternates: { canonical: `/projects/${slug}` },
-  };
+    path: `/projects/${slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
@@ -39,52 +42,80 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   }
 
   return (
-    <article className="project-detail">
-      <PageHeader title={project.title} description={project.detail.tagline} />
-      <p className="meta">
-        {project.kicker} · {project.year} · {project.role}
-      </p>
-
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.9rem]">
-        {project.href ? (
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-link"
-          >
-            Source ↗
-          </a>
-        ) : null}
+    <article className="project-detail measure">
+      <div className="detail-top">
+        <Link href="/projects" className="text-link">
+          ← All projects
+        </Link>
       </div>
 
-      {project.image ? (
-        <div className="mt-6 rounded-[14px] border border-border bg-foreground/[0.04] p-2">
-          <ProjectPreview src={project.image} title={project.title} priority />
-        </div>
-      ) : null}
+      <header>
+        <p className="section-label">
+          {project.kicker} · {project.year}
+        </p>
+        <h1 className="detail-title">{project.title}</h1>
+        <p className="mt-2 text-muted-foreground">{project.detail.tagline}</p>
 
-      <p className="mt-6">{project.detail.problem}</p>
+        <div className="detail-meta">
+          <span className="meta">{project.role}</span>
+          {project.href ? (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-link"
+            >
+              Source ↗
+            </a>
+          ) : null}
+        </div>
+
+        <ul className="stack-chips mt-4" aria-label={`${project.title} stack`}>
+          {project.tags.map((tag) => (
+            <TechChip key={tag} name={tag} />
+          ))}
+        </ul>
+      </header>
+
+      <div className="detail-cover">
+        <ProjectPreview src={project.image} title={project.title} />
+        <a
+          href={project.image}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="detail-zoom text-link"
+        >
+          View full diagram ↗
+        </a>
+      </div>
+
+      <p className="detail-intro">{project.detail.problem}</p>
 
       {project.result ? (
-        <section className="mt-8">
-          <h2 className="text-[1.15rem]">Result</h2>
-          <p className="mt-3">{project.result}</p>
+        <section className="detail-section">
+          <h2 className="detail-heading">Result</h2>
+          <p className="mt-4">{project.result}</p>
         </section>
       ) : null}
 
-      <section className="mt-10">
-        <h2 className="text-[1.15rem]">Architecture</h2>
-        <ol className="mt-4 list-decimal space-y-3 pl-5">
+      <section className="detail-section">
+        <h2 className="detail-heading">
+          Architecture{" "}
+          <span className="detail-count">{project.detail.architecture.length} steps</span>
+        </h2>
+        <ol className="detail-list">
           {project.detail.architecture.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-[1.15rem]">Decisions</h2>
-        <ul className="mt-4 list-disc space-y-3 pl-5">
+      <section className="detail-section">
+        <h2 className="detail-heading">
+          Decisions{" "}
+          <span className="detail-count">{project.detail.decisions.length}</span>
+        </h2>
+        <ul className="detail-list">
           {project.detail.decisions.map((decision) => (
             <li key={decision}>{decision}</li>
           ))}
@@ -92,9 +123,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       </section>
 
       {project.detail.limits?.length ? (
-        <section className="mt-10">
-          <h2 className="text-[1.15rem]">Limits</h2>
-          <ul className="mt-4 list-disc space-y-3 pl-5">
+        <section className="detail-section">
+          <h2 className="detail-heading">
+            Limits{" "}
+            <span className="detail-count">{project.detail.limits.length}</span>
+          </h2>
+          <ul className="detail-list">
             {project.detail.limits.map((limit) => (
               <li key={limit}>{limit}</li>
             ))}
@@ -102,16 +136,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </section>
       ) : null}
 
-      <section className="mt-10">
-        <h2 className="text-[1.15rem]">Stack</h2>
-        <p className="mt-3">{project.tags.join(", ")}</p>
-      </section>
-
-      <div className="mt-10 border-t border-border pt-5">
+      <footer className="detail-footer">
         <Link href="/projects" className="text-link">
-          All projects
+          ← All projects
         </Link>
-      </div>
+      </footer>
     </article>
   );
 }
