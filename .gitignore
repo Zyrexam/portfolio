@@ -43,6 +43,7 @@ next-env.d.ts
 
 # assets / logs
 *.png
+!public/profile/*.png
 *.log
 
 
@@ -52,6 +53,7 @@ scripts/*
 
 # archived non-code assets
 AGENTS.md
+DESIGN.md
 strategy.md
 .audit/
 .jury/
