@@ -39,7 +39,7 @@ export function ContactSection({
       ) : null}
 
       <div className="contact-grid-layout">
-        <div className="glass-card contact-card">
+        <div className="glass-card contact-card" data-reveal>
           <div className="contact-card-head">
             <h3 id={headingId} className="contact-card-title">
               Have something in mind?
@@ -82,7 +82,7 @@ export function ContactSection({
           </div>
         </div>
 
-        <div className="glass-card contact-card">
+        <div className="glass-card contact-card" data-reveal>
           <div className="contact-form-wrap">
             <h3 className="contact-card-title">Send a Message</h3>
             <p className="contact-card-desc">

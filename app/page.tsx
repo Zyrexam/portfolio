@@ -5,10 +5,8 @@ import { SectionHead } from "@/components/section-head";
 import { SocialLinks } from "@/components/social-links";
 import { ProjectCard } from "@/components/project-card";
 import { Experience } from "@/components/experience";
-import { TechChip } from "@/components/tech-chip";
 import { CalendarIcon, FileTextIcon, MessageIcon } from "@/components/icons";
 import { PROJECTS, projectCardData } from "@/lib/projects";
-import { STACK_GROUPS } from "@/lib/stack";
 import { ESSAYS } from "@/lib/essays";
 import { RESUME } from "@/lib/links";
 import heroBanner from "../public/profile/hero-banner-retro.png";
@@ -38,7 +36,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const featured = PROJECTS.filter((project) => project.featured).slice(0, 2);
-  const stack = STACK_GROUPS.flatMap((group) => group.items);
 
   return (
     <>
@@ -157,20 +154,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="home-stack">
-        <SectionHead id="home-stack" title="Tech Stack" upper />
-        <ul className="stack-chips">
-          {stack.map((item) => (
-            <TechChip key={item.name} name={item.name} full={item.full} />
-          ))}
-        </ul>
-      </section>
-
       <section className="section" aria-labelledby="home-writing">
         <SectionHead id="home-writing" label="Featured" title="Writing" />
         <ol className="writing-list">
           {ESSAYS.slice(0, 3).map((essay) => (
-            <li key={essay.slug} className="writing-item">
+            <li key={essay.slug} className="writing-item" data-reveal>
               <article className="writing-layout">
                 <div className="writing-main">
                   <h3 className="writing-title">

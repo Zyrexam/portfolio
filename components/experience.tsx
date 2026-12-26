@@ -70,7 +70,7 @@ export function ExperienceEntry({
   const Heading = level === 3 ? "h3" : "h2";
 
   return (
-    <article className="xp-card">
+    <article className="xp-card" data-reveal>
       <div className="xp-row">
         <div className="xp-logo" aria-hidden="true">
           {entry.mark}

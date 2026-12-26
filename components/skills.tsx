@@ -7,7 +7,7 @@ export function Skills() {
       {STACK_GROUPS.map((group) => {
         const id = `stack-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
         return (
-          <section key={group.label} aria-labelledby={id}>
+          <section key={group.label} aria-labelledby={id} data-reveal>
             <h2 id={id} className="stack-label">
               {group.label}
             </h2>

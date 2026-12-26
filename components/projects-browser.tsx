@@ -19,7 +19,12 @@ export function ProjectsBrowser({ projects }: { projects: ProjectCardData[] }) {
 
   return (
     <>
-      <div className="filter-row" role="group" aria-label="Filter projects by category">
+      <div
+        className="filter-row"
+        role="group"
+        aria-label="Filter projects by category"
+        data-reveal
+      >
         <button
           type="button"
           className="filter-link"

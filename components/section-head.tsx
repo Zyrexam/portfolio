@@ -10,7 +10,7 @@ export function SectionHead({
   upper?: boolean;
 }) {
   return (
-    <div className="section-head">
+    <div className="section-head" data-reveal>
       {upper ? (
         <h2 id={id} className="section-upper">
           {title}

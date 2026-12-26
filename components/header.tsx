@@ -47,11 +47,21 @@ export function Header() {
   const moreButtonRef = useRef<HTMLButtonElement>(null);
   const moreActive = MORE.some((item) => isActive(pathname, item.href));
   const [lastPathname, setLastPathname] = useState(pathname);
+  const [scrolled, setScrolled] = useState(false);
 
   if (lastPathname !== pathname) {
     setLastPathname(pathname);
     setMoreOpen(false);
   }
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 8);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 640px)");
@@ -90,7 +100,7 @@ export function Header() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" data-scrolled={scrolled}>
         <div className="site-header-inner">
           <Link href="/" className="site-name" aria-label="Mohit Kumar, home">
             <span aria-hidden="true">MK</span>

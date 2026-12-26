@@ -36,7 +36,7 @@ function WritingSection({
       <SectionHead id={id} label={label} title={heading} />
       <ul className="writing-list">
         {posts.map((post) => (
-          <li key={post.title} className="writing-item">
+          <li key={post.title} className="writing-item" data-reveal>
             <article className="writing-layout">
               <div className="writing-main">
                 <h3 className="writing-title">

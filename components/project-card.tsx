@@ -6,7 +6,7 @@ import { ArrowRightIcon, GitHubIcon } from "@/components/icons";
 
 export function ProjectCard({ project }: { project: ProjectCardData }) {
   return (
-    <li className="project-card" data-category={project.category}>
+    <li className="project-card" data-category={project.category} data-reveal>
       <Link
         href={`/projects/${project.slug}`}
         className="project-cover"
