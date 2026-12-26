@@ -1,58 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Payment Idempotency Proxy: two identical charge requests hit one Redis lock and produce a single ledger charge">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="Payment Idempotency Proxy: two identical charge requests share one Idempotency-Key, pass through a Redis SET NX lock and Postgres audit row, and produce a single ledger charge">
   <defs>
     <pattern id="grid-payment-idempotency" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+      <path d="M40 0H0V40" fill="none" stroke="#e7e2d8" stroke-width="1"/>
     </pattern>
-    <radialGradient id="glow-a-payment-idempotency" cx="0.12" cy="0" r="0.9">
-      <stop offset="0" stop-color="#34d399" stop-opacity="0.17"/>
-      <stop offset="0.5" stop-color="#34d399" stop-opacity="0.04"/>
-      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-b-payment-idempotency" cx="0.94" cy="1" r="0.7">
-      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.1"/>
-      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    <radialGradient id="tint-payment-idempotency" cx="0" cy="0" r="0.9">
+      <stop offset="0" stop-color="#0f766e" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#f6f4ee" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="800" height="500" fill="#0a0a0a"/>
+  <rect width="800" height="500" fill="#f6f4ee"/>
   <rect width="800" height="500" fill="url(#grid-payment-idempotency)"/>
-  <rect width="800" height="500" fill="url(#glow-a-payment-idempotency)"/>
-  <rect width="800" height="500" fill="url(#glow-b-payment-idempotency)"/>
+  <rect width="800" height="500" fill="url(#tint-payment-idempotency)"/>
 
-  <rect x="56" y="36" width="42" height="42" rx="11" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-  <rect x="71" y="51" width="12" height="12" rx="3.5" fill="#34d399"/>
-  <text x="112" y="59" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="650" fill="#fafafa" letter-spacing="-0.2">Payment Idempotency</text>
-  <text x="112" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#8b938f" letter-spacing="1.4">EXACTLY-ONCE CHARGES</text>
-  <rect x="597" y="42" width="147" height="28" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
-  <text x="670.5" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#b9c0bc" text-anchor="middle" letter-spacing="0.6">FASTAPI · REDIS</text>
+  <rect x="48" y="30" width="40" height="40" rx="11" fill="#ffffff" stroke="#e2ddd2"/>
+  <rect x="62" y="44" width="12" height="12" rx="3.5" fill="#0f766e"/>
+  <text x="102" y="53" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#1c1917" letter-spacing="-0.3">Payment Idempotency</text>
+  <text x="102" y="74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78716c" letter-spacing="1.3">EXACTLY-ONCE CHARGES</text>
+  <rect x="600" y="36" width="152" height="28" rx="14" fill="#ffffff" stroke="#e2ddd2"/>
+  <text x="676" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#57534e" text-anchor="middle" letter-spacing="0.4">FASTAPI · REDIS</text>
 
-  <rect x="56" y="136" width="232" height="112" rx="16" fill="#0d100f" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="78" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8b938f" letter-spacing="1.1">REQUEST 01</text>
-  <text x="78" y="201" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="500" fill="#fafafa">POST /charge</text>
-  <text x="78" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#38bdf8">key: pay_9f3a</text>
+  <rect x="48" y="128" width="220" height="106" rx="14" fill="#ffffff" stroke="#e2ddd2"/>
+  <text x="68" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#78716c" letter-spacing="1.1">REQUEST 01</text>
+  <text x="68" y="181" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#1c1917">POST /charge</text>
+  <text x="68" y="205" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e">Idempotency-Key: 5f3c…</text>
+  <text x="68" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#78716c">body hash: 9a2e…</text>
 
-  <rect x="56" y="282" width="232" height="112" rx="16" fill="#0d100f" fill-opacity="0.35" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="6 7"/>
-  <text x="78" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#8b938f" letter-spacing="1.1">RETRY · SAME KEY</text>
-  <text x="78" y="347" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="500" fill="#b9c0bc">POST /charge</text>
-  <text x="78" y="373" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#38bdf8">key: pay_9f3a</text>
+  <rect x="48" y="252" width="220" height="106" rx="14" fill="#faf9f6" stroke="#cfc8bb" stroke-dasharray="6 6"/>
+  <text x="68" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#78716c" letter-spacing="1.1">RETRY · SAME KEY</text>
+  <text x="68" y="305" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#57534e">POST /charge</text>
+  <text x="68" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e">Idempotency-Key: 5f3c…</text>
+  <text x="68" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#78716c">same body hash</text>
 
-  <path d="M288 192 C322 192 320 222 326 232" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M288 338 C322 338 320 292 326 280" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M268 181 C300 181 300 226 310 236" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M268 305 C300 305 300 260 310 250" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M305 232l7 6-8 4" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <circle cx="392" cy="256" r="84" fill="none" fill-opacity="1" stroke="#34d399" stroke-opacity="0.12" stroke-width="1.5"/>
-  <circle cx="392" cy="256" r="68" fill="#0d100f" fill-opacity="0.96" stroke="#34d399" stroke-opacity="0.42" stroke-width="1.5"/>
-  <rect x="374" y="252" width="36" height="28" rx="7" fill="#34d399"/>
-  <path d="M382 252v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round"/>
-  <circle cx="392" cy="265" r="4" fill="#08110d" fill-opacity="1"/>
-  <text x="392" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#8b938f" text-anchor="middle">atomic dedupe</text>
+  <circle cx="372" cy="243" r="82" fill="none" stroke="#ccebe5" stroke-width="1.5"/>
+  <circle cx="372" cy="243" r="64" fill="#ffffff" stroke="#5eada1" stroke-width="1.5"/>
+  <rect x="355" y="239" width="34" height="27" rx="7" fill="#0f766e"/>
+  <path d="M363 239v-9a9 9 0 0 1 18 0v9" fill="none" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="372" cy="252" r="3.5" fill="#ffffff"/>
 
-  <rect x="500" y="170" width="244" height="150" rx="16" fill="#34d399" fill-opacity="0.07" stroke="#34d399" stroke-opacity="0.36" stroke-width="1"/>
-  <text x="522" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#34d399" letter-spacing="1.2">LEDGER</text>
-  <text x="522" y="252" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="32" font-weight="650" fill="#fafafa" letter-spacing="-0.4">1 charge</text>
-  <text x="522" y="280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#8b938f">same 200 response</text>
-  <circle cx="708" cy="206" r="14" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.42" stroke-width="1"/>
-  <path d="M701 206l5 5 8-9" fill="none" stroke="#34d399" stroke-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="300" y="334" width="144" height="28" rx="14" fill="#ecfdf8" stroke="#99d5cb"/>
+  <text x="372" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">SET NX + Lua release</text>
 
-  <rect x="534" y="346" width="176" height="34" rx="17" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
-  <text x="622" y="367" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#b9c0bc" text-anchor="middle">duplicate → cached</text>
+  <path d="M456 243 C472 243 480 243 494 243" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M489 238l6 5-6 5" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
+  <rect x="500" y="156" width="252" height="174" rx="16" fill="#ecfdf8" stroke="#99d5cb"/>
+  <text x="522" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e" letter-spacing="1.2">LEDGER</text>
+  <text x="522" y="241" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#1c1917" letter-spacing="-0.5">1 charge</text>
+  <text x="522" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#57534e">same 200 response returned</text>
+  <text x="522" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#78716c">duplicate never reaches provider</text>
+  <circle cx="708" cy="190" r="14" fill="#ffffff" stroke="#5eada1"/>
+  <path d="M701 190l5 5 8-9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="522" y="352" width="208" height="34" rx="17" fill="#ffffff" stroke="#e2ddd2"/>
+  <text x="626" y="373" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#57534e" text-anchor="middle">processing row → 409</text>
+
+  <rect x="48" y="400" width="704" height="50" rx="13" fill="#ffffff" stroke="#e2ddd2"/>
+  <circle cx="72" cy="425" r="5" fill="#0f766e"/>
+  <text x="88" y="421" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1c1917">Redis is the fast path · Postgres is the durable audit trail</text>
+  <text x="88" y="438" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#78716c">reusing a key with a different body returns 409 · lock fails safe to Postgres</text>
 </svg>

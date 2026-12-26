@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import Autowired from "@/content/essays/autowired.mdx";
 import PaymentIdempotency from "@/content/essays/payment-idempotency.mdx";
 import TwitterBot from "@/content/essays/serverless-twitter-bot.mdx";
 
@@ -14,17 +13,6 @@ type Essay = {
 };
 
 export const ESSAYS: Essay[] = [
-  {
-    slug: "my-ide-yelled-at-my-autowired",
-    title: "My IDE Yelled at My @Autowired — It Was Right",
-    date: "Sep 15, 2026",
-    dateISO: "2026-09-15",
-    summary:
-      "Eight yellow squiggles, zero broken tests, and the afternoon I stopped writing field injection.",
-    medium:
-      "https://medium.com/@mohitkumar4922251/my-ide-yelled-at-my-autowired-it-was-right-43241dd13976",
-    Body: Autowired,
-  },
   {
     slug: "serverless-twitter-bot",
     title: "I Built an AI Twitter Bot That Runs Itself for Less Than a Penny a Month",

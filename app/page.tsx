@@ -11,6 +11,8 @@ import { PROJECTS, projectCardData } from "@/lib/projects";
 import { STACK_GROUPS } from "@/lib/stack";
 import { ESSAYS } from "@/lib/essays";
 import { RESUME } from "@/lib/links";
+import heroBanner from "../public/profile/hero-banner-retro.png";
+import profileImage from "../public/profile.jpg";
 
 const description =
   "Software engineer (IIT Jodhpur '26) building reliable backend systems, distributed workflows, and applied AI. Go, Java, Rust, and Python.";
@@ -44,11 +46,10 @@ export default function Home() {
         <div className="corner-frame hero-banner">
           <div className="hero-banner-frame">
             <Image
-              src="/profile/hero-banner-retro.png"
+              src={heroBanner}
               alt=""
-              width={736}
-              height={414}
               priority
+              unoptimized
               className="hero-banner-img"
             />
           </div>
@@ -58,11 +59,10 @@ export default function Home() {
           <div className="hero-avatar">
             <div className="hero-avatar-inner">
               <Image
-                src="/profile.jpg"
+                src={profileImage}
                 alt="Mohit Kumar"
-                width={400}
-                height={400}
                 priority
+                unoptimized
                 className="hero-avatar-img"
               />
             </div>
@@ -96,13 +96,16 @@ export default function Home() {
 
           <div className="hero-bio">
             <p>
-              I&apos;m a software engineer (IIT Jodhpur &apos;26) building reliable backend
-              systems, distributed workflows, and applied AI. Most of my work is keeping
-              uploads, queues, and payments from losing state when things fail.
+              I&apos;m Mohit, a software engineer (IIT Jodhpur &apos;26) building backend
+              systems, distributed workflows, and applied AI. I care about what happens
+              when things fail mid-flight — a dropped upload, a retried payment, a killed
+              worker — and whether the system still ends up in the right state.
             </p>
             <p>
-              That spans a durable Go workflow engine, a Kafka video pipeline, a Rust agent
-              workspace, and peer-reviewed research at ACM ICDCN &apos;26 and Elsevier TCS.
+              I&apos;ve built Caper, a terminal coding agent; PeerFleet, browser-to-browser
+              file transfer; VideoScale, a Kafka video pipeline; and a fault-tolerant RAG
+              engine, alongside peer-reviewed research at ACM ICDCN &apos;26 and Elsevier
+              TCS.
             </p>
             <Link href="/experience" className="hero-more">
               More about me <span aria-hidden="true">→</span>
