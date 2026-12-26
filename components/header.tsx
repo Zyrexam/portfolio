@@ -46,6 +46,21 @@ export function Header() {
   const moreRef = useRef<HTMLDivElement>(null);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
   const moreActive = MORE.some((item) => isActive(pathname, item.href));
+  const [lastPathname, setLastPathname] = useState(pathname);
+
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setMoreOpen(false);
+  }
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 640px)");
+    function onChange() {
+      if (!media.matches) setMoreOpen(false);
+    }
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     if (!moreOpen) return;

@@ -49,7 +49,6 @@ export default function Home() {
               src={heroBanner}
               alt=""
               priority
-              unoptimized
               className="hero-banner-img"
             />
           </div>
